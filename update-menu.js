@@ -2,20 +2,24 @@
 
 const sparql = `
   SELECT DISTINCT ?itemLabel ?gambar WHERE {
-    ?item wdt:P495 wd:Q252;
+    ?item wdt:P31 wd:Q746549;
+          wdt:P495 wd:Q252;
           wdt:P18 ?gambar.
-    ?item wdt:P31/wdt:P279* wd:Q746549.
-    SERVICE wikibase:label { bd:serviceParam wikibase:language "id,en". }
+    SERVICE wikibase:label { bd:serviceParam wikibase:language "id". }
   }
   LIMIT 150
 `;
 
-function urlValid(url) {
+function urlValid(url, nama) {
   if (!url || !/^https?:\/\//i.test(url)) return false;
-  const b = url.toLowerCase();
+  const b = decodeURIComponent(url).toLowerCase();
   if (!/\.(jpe?g|png|webp)(\?|$)/.test(b) && !b.includes("special:filepath")) return false;
-  if (/(logo|flag|map|icon|diagram|seal|emblem|locator|stamp|poster|book|cover|page)/.test(b)) return false;
-  return true;
+  if (/(logo|flag|map|icon|diagram|seal|emblem|locator|stamp|poster|book|cover|page|pasar|market|warung|gerobak|collage)/.test(b)) {
+    return false;
+  }
+  const kata = nama.toLowerCase().replace(/[^a-z0-9\s]/g, " ").split(/\s+/).filter((k) => k.length >= 4);
+  if (kata.length === 0) return false;
+  return kata.some((k) => b.includes(k));
 }
 
 function rapikanFoto(url) {
@@ -63,11 +67,12 @@ function tebakKelasDanHarga(nama) {
 }
 
 async function main() {
-  const url = "https://query.wikidata.org/sparql?format=json&query=" + encodeURIComponent(sparql);
+  const host = "query.wikidata.org";
+  const url = "https://" + host + "/sparql?format=json&query=" + encodeURIComponent(sparql);
   const res = await fetch(url, {
     headers: {
       Accept: "application/sparql-results+json",
-      "User-Agent": "MauMakanApaBot/1.0 (https://github.io)"
+      "User-Agent": "MauMakanApaBot/1.1"
     }
   });
   if (!res.ok) throw new Error("HTTP " + res.status);
@@ -80,7 +85,7 @@ async function main() {
     const nama = row.itemLabel && row.itemLabel.value ? row.itemLabel.value.trim() : "";
     const fotoRaw = row.gambar && row.gambar.value ? row.gambar.value.trim() : "";
     const foto = rapikanFoto(fotoRaw);
-    if (!nama || /^Q\d+$/.test(nama) || !urlValid(foto)) continue;
+    if (!nama || /^Q\d+$/.test(nama) || !urlValid(foto, nama)) continue;
 
     const kunci = nama.toLowerCase();
     if (tercatat.has(kunci)) continue;
@@ -106,7 +111,7 @@ async function main() {
   };
 
   fs.writeFileSync("menu-auto.json", JSON.stringify(output, null, 2) + "\n", "utf8");
-  console.log("Tersimpan:", tercatat.size, "menu ke menu-auto.json");
+  console.log("Tersimpan (terverifikasi nama file):", tercatat.size, "menu");
 }
 
 main().catch((err) => {
