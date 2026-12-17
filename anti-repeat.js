@@ -1,112 +1,102 @@
 ﻿(function () {
-  const spinBtnEl = document.getElementById("spinBtn");
-  if (!spinBtnEl) return;
+  const tombolLama = document.getElementById("spinBtn");
+  if (!tombolLama) return;
 
-  const tombolBaru = spinBtnEl.cloneNode(true);
-  spinBtnEl.parentNode.replaceChild(tombolBaru, spinBtnEl);
+  const tombolBaru = tombolLama.cloneNode(true);
+  tombolLama.parentNode.replaceChild(tombolBaru, tombolLama);
 
-  const antreanPerGrup = {};
+  const KUNCI_SUDAH = "mma_sudah_keluar_v1";
 
-  function kocokArray(items) {
-    const arr = items.slice();
-    for (let i = arr.length - 1; i > 0; i -= 1) {
-      const j = Math.floor(Math.random() * (i + 1));
-      const tmp = arr[i];
-      arr[i] = arr[j];
-      arr[j] = tmp;
+  function bacaSudah() {
+    try {
+      const data = JSON.parse(localStorage.getItem(KUNCI_SUDAH) || "[]");
+      return Array.isArray(data) ? data : [];
+    } catch (e) {
+      return [];
     }
-    return arr;
   }
 
-  function ambilKandidat() {
+  function simpanSudah(daftar) {
+    try {
+      localStorage.setItem(KUNCI_SUDAH, JSON.stringify(daftar));
+    } catch (e) {
+      // Abaikan jika penyimpanan browser penuh
+    }
+  }
+
+  function unikBerdasarkanNama(items) {
+    const peta = new Map();
+    for (const item of items) {
+      if (!item || !item.nama) continue;
+      const kunci = item.nama.trim().toLowerCase();
+      if (!peta.has(kunci)) peta.set(kunci, item);
+    }
+    return Array.from(peta.values());
+  }
+
+  tombolBaru.addEventListener("click", () => {
     const kelas = typeof kelasAktif === "string" ? kelasAktif : "sarapan";
-    const daftarKelas = (typeof menuData === "object" && Array.isArray(menuData[kelas]))
+    const mentah = (typeof menuData === "object" && Array.isArray(menuData[kelas]))
       ? menuData[kelas]
       : [];
     const daerah = regionSelect ? regionSelect.value : "semua";
     const minHarga = minBudgetSlider ? (parseInt(minBudgetSlider.value, 10) || 0) : 0;
     const maxHarga = maxBudgetSlider ? (parseInt(maxBudgetSlider.value, 10) || 10000000) : 10000000;
 
-    const ketat = daftarKelas.filter((m) => {
-      const cocokDaerah = daerah === "semua" || m.daerah === daerah;
-      const harga = Number(m.harga) || 0;
-      return cocokDaerah && harga >= minHarga && harga <= maxHarga;
-    });
+    const kandidat = unikBerdasarkanNama(
+      mentah.filter((m) => {
+        const cocokDaerah = daerah === "semua" || m.daerah === daerah;
+        const harga = Number(m.harga) || 0;
+        return cocokDaerah && harga >= minHarga && harga <= maxHarga;
+      })
+    );
 
-    if (ketat.length >= 2) {
-      return { list: ketat, kunci: kelas + "|" + daerah + "|" + minHarga + "|" + maxHarga, diperluas: false };
+    if (kandidat.length === 0) {
+      foodNameEl.textContent = "Lebarkan slider atau ubah daerah";
+      questionEl.textContent = "Belum ada menu di filter ini.";
+      priceInfoEl.textContent = "";
+      waBtn.disabled = true;
+      return;
     }
 
-    const sesuaiHarga = daftarKelas.filter((m) => {
-      const harga = Number(m.harga) || 0;
-      return harga >= minHarga && harga <= maxHarga;
-    });
+    const sedangTampil = (foodNameEl.textContent || "").trim().toLowerCase();
+    let sudah = bacaSudah();
+    let belum = kandidat.filter((m) => !sudah.includes(m.nama.trim().toLowerCase()));
 
-    if (sesuaiHarga.length >= 2 && daerah !== "semua") {
-      return { list: sesuaiHarga, kunci: kelas + "|semua|" + minHarga + "|" + maxHarga, diperluas: true };
+    if (belum.length === 0) {
+      const kunciKandidat = new Set(kandidat.map((m) => m.nama.trim().toLowerCase()));
+      sudah = sudah.filter((n) => !kunciKandidat.has(n));
+      belum = kandidat.filter((m) => m.nama.trim().toLowerCase() !== sedangTampil);
+      if (belum.length === 0) belum = kandidat;
     }
 
-    return { list: ketat.length > 0 ? ketat : daftarKelas, kunci: kelas + "|fallback", diperluas: daftarKelas.length > ketat.length };
-  }
+    const idx = Math.floor(Math.random() * belum.length);
+    const terpilih = belum[idx];
+    const kunciTerpilih = terpilih.nama.trim().toLowerCase();
 
-  tombolBaru.addEventListener("click", () => {
-    try {
-      const hasil = ambilKandidat();
-      const kandidat = hasil.list;
+    if (!sudah.includes(kunciTerpilih)) sudah.push(kunciTerpilih);
+    simpanSudah(sudah);
 
-      if (!kandidat || kandidat.length === 0) {
-        questionEl.textContent = "Belum ada menu di filter ini.";
-        foodNameEl.textContent = "Lebarkan slider harga";
-        priceInfoEl.textContent = "";
-        waBtn.disabled = true;
-        return;
-      }
+    const sisaSetelahIni = Math.max(0, belum.length - 1);
+    pilihanTerakhir = terpilih;
+    foodNameEl.textContent = terpilih.nama;
+    questionEl.textContent =
+      (terpilih.tanya || "Pilihan acak buat kamu, mau coba?") +
+      ` (Sisa ${sisaSetelahIni} dari ${kandidat.length} menu)`;
+    perbaruiRingkasanHarga();
+    waBtn.disabled = false;
 
-      const sedangTampil = (pilihanTerakhir && pilihanTerakhir.nama)
-        ? pilihanTerakhir.nama.toLowerCase()
-        : (foodNameEl.textContent || "").trim().toLowerCase();
+    const namaSaatIni = terpilih.nama;
+    foodImg.hidden = true;
+    photoPlaceholder.textContent = "";
+    photoPlaceholder.hidden = true;
 
-      if (!Array.isArray(antreanPerGrup[hasil.kunci]) || antreanPerGrup[hasil.kunci].length === 0) {
-        let dekBaru = kocokArray(kandidat);
-        if (dekBaru.length > 1 && dekBaru[0].nama.toLowerCase() === sedangTampil) {
-          const pertama = dekBaru.shift();
-          dekBaru.push(pertama);
+    if (typeof cariGambarInternet === "function") {
+      Promise.resolve(cariGambarInternet(terpilih)).then((url) => {
+        if (pilihanTerakhir && pilihanTerakhir.nama === namaSaatIni) {
+          tampilkanFoto(url, terpilih.nama);
         }
-        antreanPerGrup[hasil.kunci] = dekBaru;
-      }
-
-      let terpilih = antreanPerGrup[hasil.kunci].shift();
-      if (kandidat.length > 1 && terpilih.nama.toLowerCase() === sedangTampil) {
-        if (antreanPerGrup[hasil.kunci].length === 0) {
-          antreanPerGrup[hasil.kunci] = kocokArray(
-            kandidat.filter((m) => m.nama.toLowerCase() !== sedangTampil)
-          );
-        }
-        terpilih = antreanPerGrup[hasil.kunci].shift();
-      }
-
-      pilihanTerakhir = terpilih;
-      foodNameEl.textContent = terpilih.nama;
-      questionEl.textContent = hasil.diperluas
-        ? "Pilihan daerah ini terbatas, diperluas ke Nusantara: " + (terpilih.tanya || "mau coba?")
-        : (terpilih.tanya || "Pilihan acak buat kamu, mau coba?");
-      perbaruiRingkasanHarga();
-      waBtn.disabled = false;
-
-      const namaSaatIni = terpilih.nama;
-      foodImg.hidden = true;
-      photoPlaceholder.textContent = "";
-      photoPlaceholder.hidden = true;
-
-      if (typeof cariGambarInternet === "function") {
-        Promise.resolve(cariGambarInternet(terpilih)).then((url) => {
-          if (pilihanTerakhir && pilihanTerakhir.nama === namaSaatIni) {
-            tampilkanFoto(url, terpilih.nama);
-          }
-        });
-      }
-    } catch (err) {
-      questionEl.textContent = "Kendala acak: " + err.message;
+      });
     }
   });
 })();
