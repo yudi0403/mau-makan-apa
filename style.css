@@ -370,3 +370,160 @@ button {
   border-radius: 0 0 17px 17px;
   color: #262338;
 }
+
+.photo-box {
+  border: 2.5px solid #262338;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #e9ecef;
+  margin-bottom: 10px;
+}
+
+.info-box {
+  border: 2.5px solid #262338;
+  border-radius: 18px;
+  background: #fff9db;
+  padding: 14px;
+  margin-bottom: 14px;
+  display: grid;
+  gap: 6px;
+}
+
+.info-box .food-name {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 800;
+  color: #262338;
+}
+
+.info-box .price-info {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 700;
+  color: #262338;
+}
+
+.info-box .question {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: #5b5675;
+}
+
+.photo-wrap {
+  height: 240px;
+  background: #fffdf5;
+  padding: 6px;
+}
+
+.photo-wrap img {
+  object-fit: contain;
+  border-radius: 12px;
+  cursor: zoom-in;
+}
+
+.photo-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: rgba(38, 35, 56, 0.85);
+}
+
+.photo-modal[hidden] {
+  display: none;
+}
+
+.photo-modal img {
+  max-width: 95vw;
+  max-height: 88vh;
+  border-radius: 16px;
+  border: 3px solid #ffffff;
+  background: #ffffff;
+}
+
+.app {
+  max-width: 860px;
+  padding: 16px 18px;
+}
+
+.filters-stack {
+  grid-template-columns: 1.5fr 0.7fr;
+  gap: 8px 12px;
+  margin-bottom: 10px;
+}
+
+.filters-stack .slider-field {
+  grid-column: 1 / -1;
+}
+
+.photo-wrap {
+  height: 190px;
+}
+
+.info-box {
+  padding: 10px 12px;
+  gap: 3px;
+  margin-bottom: 10px;
+}
+
+.actions {
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+#waBtn {
+  grid-column: 1 / -1;
+}
+
+@media (min-width: 720px) {
+  .app {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 16px;
+    row-gap: 10px;
+    align-items: start;
+  }
+
+  .hero,
+  .tabs,
+  .suggest-box,
+  .app-footer {
+    grid-column: 1 / -1;
+    margin: 0;
+  }
+
+  .hero p {
+    margin-bottom: 2px;
+  }
+
+  .filters-stack {
+    grid-column: 1;
+    grid-row: 3;
+    grid-template-columns: 1fr;
+    margin: 0;
+  }
+
+  .actions {
+    grid-column: 1;
+    grid-row: 4;
+  }
+
+  .photo-box {
+    grid-column: 2;
+    grid-row: 3;
+    margin: 0;
+  }
+
+  .photo-wrap {
+    height: 225px;
+  }
+
+  .info-box {
+    grid-column: 2;
+    grid-row: 4;
+    margin: 0;
+  }
+}

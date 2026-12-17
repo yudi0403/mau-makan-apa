@@ -17,7 +17,7 @@ function simpanBlokirFoto(url) {
     try {
       localStorage.setItem(KUNCI_BLOKIR, JSON.stringify(daftar));
     } catch (e) {
-      // Abaikan jika penyimpanan browser penuh atau dibatasi
+      // Abaikan jika penyimpanan browser penuh
     }
   }
 }
@@ -26,12 +26,21 @@ function fotoDiblokir(url) {
   return Boolean(url) && ambilDaftarBlokir().includes(url);
 }
 
+function rapikanUrlWikimedia(url) {
+  if (!url) return "";
+  const bersih = url.replace(/^http:\/\//i, "https://");
+  if (bersih.includes("commons.wikimedia.org/wiki/Special:FilePath/") && !bersih.includes("width=")) {
+    return bersih + (bersih.includes("?") ? "&" : "?") + "width=800";
+  }
+  return bersih;
+}
+
 function urlGambarValid(url) {
-  if (!url || !/^https?:\/\//i.test(url)) return false;
+  if (!url || !/^https:\/\//i.test(url)) return false;
   if (fotoDiblokir(url)) return false;
   const bawah = url.toLowerCase();
-  if (/\.svg(\?|$)/.test(bawah)) return false;
-  if (/(logo|flag|map|icon|diagram|seal|emblem|locator)/.test(bawah)) return false;
+  if (!/\.(jpe?g|png|webp)(\?|$)/.test(bawah) && !bawah.includes("special:filepath")) return false;
+  if (/(logo|flag|map|icon|diagram|seal|emblem|locator|stamp|poster|book|cover|page)/.test(bawah)) return false;
   return true;
 }
 
@@ -46,6 +55,26 @@ if (!reportBtn && photoWrap) {
   reportBtn.hidden = true;
   photoWrap.appendChild(reportBtn);
 }
+
+let modal = document.getElementById("photoModal");
+if (!modal) {
+  modal = document.createElement("div");
+  modal.id = "photoModal";
+  modal.className = "photo-modal";
+  modal.hidden = true;
+  modal.innerHTML = `<img id="photoModalImg" alt="Perbesaran foto makanan" />`;
+  modal.addEventListener("click", () => {
+    modal.hidden = true;
+  });
+  document.body.appendChild(modal);
+}
+
+foodImg.addEventListener("click", () => {
+  const url = foodImg.currentSrc || foodImg.getAttribute("src") || "";
+  if (foodImg.hidden || !url) return;
+  document.getElementById("photoModalImg").src = url;
+  modal.hidden = false;
+});
 
 function perbaruiTombolLapor() {
   if (!reportBtn) return;
@@ -67,6 +96,10 @@ if (reportBtn) {
 
 foodImg.addEventListener("load", () => {
   const url = foodImg.currentSrc || foodImg.getAttribute("src") || "";
+  const lebar = foodImg.naturalWidth;
+  const tinggi = foodImg.naturalHeight;
+  const rasio = tinggi > 0 ? lebar / tinggi : 1;
+
   if (fotoDiblokir(url)) {
     foodImg.hidden = true;
     photoPlaceholder.hidden = false;
@@ -74,10 +107,11 @@ foodImg.addEventListener("load", () => {
     perbaruiTombolLapor();
     return;
   }
-  if (foodImg.naturalWidth > 0 && foodImg.naturalWidth < 120) {
+  if (lebar < 320 || tinggi < 220 || rasio > 2.4 || rasio < 0.45) {
+    simpanBlokirFoto(url);
     foodImg.hidden = true;
     photoPlaceholder.hidden = false;
-    photoPlaceholder.textContent = "Resolusi foto terlalu kecil, coba acak ulang.";
+    photoPlaceholder.textContent = "Resolusi/rasio foto kurang jelas, ketuk Acak Pilihan lagi.";
   }
   perbaruiTombolLapor();
 });
@@ -119,7 +153,7 @@ async function tarikMenuWikidataOtomatis() {
     }
     LIMIT 40
   `;
-  const endpoint = "https://query.wikidata.org/sparql?format=json&query=";
+  const endpoint = "https://wikidata.org";
   const url = endpoint + encodeURIComponent(sparql);
 
   try {
@@ -133,7 +167,7 @@ async function tarikMenuWikidataOtomatis() {
     for (const row of data.results.bindings) {
       const nama = row.itemLabel && row.itemLabel.value;
       const fotoRaw = row.gambar && row.gambar.value;
-      const foto = fotoRaw ? fotoRaw.replace(/^http:\/\//, "https://") : "";
+      const foto = rapikanUrlWikimedia(fotoRaw);
       if (!nama || /^Q\d+$/.test(nama) || !urlGambarValid(foto)) continue;
 
       const info = tebakKelasDanHarga(nama);
@@ -155,7 +189,7 @@ async function tarikMenuWikidataOtomatis() {
     }
 
     if (tambahan > 0 && questionEl && !pilihanTerakhir) {
-      questionEl.textContent = `${tambahan} menu terverifikasi ditarik dari Wikidata!`;
+      questionEl.textContent = `${tambahan} menu berfoto jelas ditarik dari Wikidata!`;
     }
   } catch (e) {
     // Tetap pakai menuData lokal jika koneksi bermasalah
@@ -163,4 +197,3 @@ async function tarikMenuWikidataOtomatis() {
 }
 
 tarikMenuWikidataOtomatis();
-
