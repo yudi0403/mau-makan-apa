@@ -313,3 +313,54 @@ foodImg.addEventListener("error", () => {
   obsBg.observe(foodImg, { attributes: true, attributeFilter: ["src", "hidden"] });
   sinkronElemenBg();
 })();
+(function () {
+  const wrap = document.querySelector(".photo-wrap");
+  if (!wrap || typeof foodImg === "undefined") return;
+
+  const lama = document.getElementById("foodBgImg");
+  if (lama) lama.remove();
+
+  let bgDiv = document.getElementById("foodBgLayer");
+  if (!bgDiv) {
+    bgDiv = document.createElement("div");
+    bgDiv.id = "foodBgLayer";
+    bgDiv.setAttribute("aria-hidden", "true");
+    wrap.insertBefore(bgDiv, wrap.firstChild);
+  }
+
+  bgDiv.style.cssText = [
+    "position:absolute",
+    "top:-24px",
+    "left:-24px",
+    "right:-24px",
+    "bottom:-24px",
+    "background-size:cover",
+    "background-position:center center",
+    "background-repeat:no-repeat",
+    "filter:blur(22px) saturate(1.3) brightness(0.92)",
+    "transform:scale(1.08)",
+    "opacity:0.95",
+    "z-index:0",
+    "pointer-events:none",
+    "display:none"
+  ].join(";");
+
+  function updateBlurBg() {
+    const url = foodImg.currentSrc || foodImg.getAttribute("src") || "";
+    if (!foodImg.hidden && url) {
+      bgDiv.style.backgroundImage = "url('" + url.replace(/'/g, "%27") + "')";
+      bgDiv.style.display = "block";
+    } else {
+      bgDiv.style.backgroundImage = "none";
+      bgDiv.style.display = "none";
+    }
+  }
+
+  foodImg.addEventListener("load", updateBlurBg);
+  foodImg.addEventListener("error", updateBlurBg);
+  new MutationObserver(updateBlurBg).observe(foodImg, {
+    attributes: true,
+    attributeFilter: ["src", "hidden"]
+  });
+  updateBlurBg();
+})();
