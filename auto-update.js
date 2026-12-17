@@ -246,3 +246,36 @@ async function tarikMenuWikidataOtomatis() {
 
 tarikMenuWikidataOtomatis();
 setInterval(tarikMenuWikidataOtomatis, INTERVAL_SINKRON_MS);
+
+foodImg.addEventListener("load", () => {
+  const wrap = document.querySelector(".photo-wrap");
+  const url = foodImg.currentSrc || foodImg.getAttribute("src") || "";
+  if (wrap && url && !foodImg.hidden) {
+    wrap.style.setProperty("--foto-bg", `url("${url}")`);
+  }
+});
+
+foodImg.addEventListener("error", () => {
+  const wrap = document.querySelector(".photo-wrap");
+  if (wrap) wrap.style.setProperty("--foto-bg", "none");
+});
+
+(function () {
+  const wrap = document.querySelector(".photo-wrap");
+  if (!wrap || typeof foodImg === "undefined") return;
+
+  function sinkronBgFoto() {
+    const url = foodImg.currentSrc || foodImg.getAttribute("src") || "";
+    if (!foodImg.hidden && url) {
+      wrap.style.setProperty("--foto-bg", `url("${url.replace(/"/g, '\\"')}")`);
+    } else {
+      wrap.style.setProperty("--foto-bg", "none");
+    }
+  }
+
+  foodImg.addEventListener("load", sinkronBgFoto);
+  foodImg.addEventListener("error", sinkronBgFoto);
+  const obs = new MutationObserver(sinkronBgFoto);
+  obs.observe(foodImg, { attributes: true, attributeFilter: ["src", "hidden"] });
+  sinkronBgFoto();
+})();

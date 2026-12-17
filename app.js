@@ -158,14 +158,14 @@ spinBtn.addEventListener("click", async () => {
   waBtn.disabled = false;
   foodImg.hidden = true;
   photoPlaceholder.hidden = false;
-  photoPlaceholder.textContent = "Mencari foto makanan...";
+  photoPlaceholder.textContent = ""; photoPlaceholder.hidden = true;
   tampilkanFoto(await cariGambarInternet(terpilih), terpilih.nama);
 });
 
 randomApiBtn.addEventListener("click", async () => {
   foodImg.hidden = true;
   photoPlaceholder.hidden = false;
-  photoPlaceholder.textContent = "Mengambil ide acak dari internet...";
+  photoPlaceholder.textContent = ""; photoPlaceholder.hidden = true;
   try {
     const res = await fetch(`${API_BASE}/random.php`);
     const data = await res.json();
@@ -191,6 +191,7 @@ waBtn.addEventListener("click", () => {
 });
 
 perbaruiLabelBudget("max");
+
 
 
 

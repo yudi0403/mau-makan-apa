@@ -648,3 +648,181 @@ input {
   object-fit: contain !important;
   background: transparent !important;
 }
+
+.app {
+  width: min(1240px, 100%) !important;
+  grid-template-columns: 0.78fr 1.62fr !important;
+}
+
+.photo-box {
+  grid-column: 2 !important;
+  grid-row: 3 !important;
+  width: 100% !important;
+  background: transparent !important;
+}
+
+.photo-wrap {
+  width: 100% !important;
+  height: 390px !important;
+  min-height: 390px !important;
+  padding: 0 !important;
+  background: transparent !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  overflow: hidden !important;
+}
+
+.photo-wrap img {
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  object-fit: cover !important;
+  object-position: center center !important;
+  border-radius: 15px !important;
+  display: block !important;
+}
+
+@media (max-width: 640px) {
+  .app {
+    grid-template-columns: 1fr !important;
+  }
+  .photo-wrap {
+    height: 340px !important;
+    min-height: 340px !important;
+  }
+}
+
+.photo-wrap {
+  position: relative !important;
+  display: grid !important;
+  place-items: center !important;
+  width: 100% !important;
+  height: 390px !important;
+  min-height: 390px !important;
+  padding: 0 !important;
+  background: transparent !important;
+  overflow: hidden !important;
+}
+
+.photo-wrap img[hidden],
+.placeholder[hidden] {
+  display: none !important;
+}
+
+.photo-wrap img:not([hidden]) {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: center center !important;
+  border-radius: 15px !important;
+  display: block !important;
+}
+
+.placeholder {
+  text-align: center !important;
+  margin: auto !important;
+  padding: 12px !important;
+}
+
+.photo-wrap {
+  position: relative !important;
+  display: grid !important;
+  place-items: center !important;
+  width: 100% !important;
+  height: 390px !important;
+  min-height: 390px !important;
+  padding: 6px !important;
+  background: transparent !important;
+  overflow: hidden !important;
+  isolation: isolate;
+}
+
+.photo-wrap::before {
+  content: "";
+  position: absolute;
+  inset: -18px;
+  z-index: 0;
+  background-image: var(--foto-bg, none);
+  background-size: cover;
+  background-position: center;
+  filter: blur(18px) saturate(1.15);
+  opacity: 0.42;
+  pointer-events: none;
+}
+
+.photo-wrap img:not([hidden]) {
+  position: relative;
+  z-index: 1;
+  width: auto !important;
+  height: auto !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  object-fit: contain !important;
+  border-radius: 12px !important;
+  display: block !important;
+}
+
+.placeholder,
+.report-btn {
+  z-index: 2;
+}
+
+.photo-wrap {
+  position: relative !important;
+  display: block !important;
+  width: 100% !important;
+  height: 390px !important;
+  min-height: 0 !important;
+  max-height: 390px !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  isolation: isolate;
+}
+
+.photo-wrap img:not([hidden]) {
+  position: absolute !important;
+  top: 6px !important;
+  left: 6px !important;
+  width: calc(100% - 12px) !important;
+  height: calc(100% - 12px) !important;
+  max-width: none !important;
+  max-height: none !important;
+  object-fit: contain !important;
+  object-position: center center !important;
+  border-radius: 12px !important;
+  display: block !important;
+  z-index: 1 !important;
+}
+
+.placeholder:not([hidden]) {
+  position: absolute !important;
+  inset: 0 !important;
+  display: grid !important;
+  place-items: center !important;
+  z-index: 2 !important;
+}
+
+.photo-box {
+  background: transparent !important;
+}
+
+.photo-wrap {
+  background: transparent !important;
+}
+
+.photo-wrap::before {
+  content: "" !important;
+  position: absolute !important;
+  inset: -24px !important;
+  z-index: 0 !important;
+  background-image: var(--foto-bg, none) !important;
+  background-size: cover !important;
+  background-position: center center !important;
+  background-repeat: no-repeat !important;
+  filter: blur(22px) saturate(1.25) brightness(0.95) !important;
+  transform: scale(1.08) !important;
+  opacity: 0.92 !important;
+  pointer-events: none !important;
+}
