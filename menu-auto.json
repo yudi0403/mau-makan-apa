@@ -1,0 +1,1166 @@
+{
+  "updatedAt": "2026-12-17T03:27:27.674Z",
+  "total": 128,
+  "menu": {
+    "sarapan": [
+      {
+        "nama": "bubur tinutuan",
+        "daerah": "Manado",
+        "tanya": "Pilihan otomatis khas Manado, mau coba?",
+        "harga": 20000,
+        "cariFoto": "bubur tinutuan",
+        "kategoriApi": "Breakfast",
+        "foto": "https://commons.wikimedia.org/wiki/Special:FilePath/Bubur%20Khas%20Manado%20%28Tinutuan%29.jpg?width=800"
+      },
+      {
+        "nama": "ketupat pitalah",
+        "daerah": "Nusantara",
+        "tanya": "Pilihan otomatis khas Nusantara, mau coba?",
+        "harga": 20000,
+        "cariFoto": "ketupat pitalah",
+        "kategoriApi": "Breakfast",
+        "foto": "https://commons.wikimedia.org/wiki/Special:FilePath/Katupek%20pitalah2.jpg?width=800"
+      },
+      {
+        "nama": "Burgo",
+        "daerah": "Palembang",
+        "tanya": "Pilihan otomatis khas Palembang, mau coba?",
+        "harga": 20000,
+        "cariFoto": "Burgo",
+        "kategoriApi": "Breakfast",
+        "foto": "https://commons.wikimedia.org/wiki/Special:FilePath/Burgo%201.jpg?width=800"
+      }
+    ],
+    "maksi": [
+      {
+        "nama": "masam keueueng",
+        "daerah": "Nusantara",
+        "tanya": "Pilihan otomatis khas Nusantara, mau coba?",
+        "harga": 30000,
+        "cariFoto": "masam keueueng",
+        "kategoriApi": "Beef",
+        "foto": "https://commons.wikimedia.org/wiki/Special:FilePath/Keureulieng%20Masam%20Keueueng.jpg?width=800"
+      },
+      {
+        "nama": "celimpungan",
+        "daerah": "Nusantara",
+        "tanya": "Pilihan otomatis khas Nusantara, mau coba?",
+        "harga": 30000,
+        "cariFoto": "celimpungan",
+        "kategoriApi": "Beef",
+        "foto": "https://commons.wikimedia.org/wiki/Special:FilePath/Celimpungan%20Khas%20Kota%20Palembang.jpg?width=800"
+      },
+      {
+        "nama": "swike",
+        "daerah": "Nusantara",
+        "tanya": "Pilihan otomatis khas Nusantara, mau coba?",
+        "harga": 30000,
+        "cariFoto": "swike",
+        "kategoriApi": "Beef",
+        "foto": "https://commons.wikimedia.org/wiki/Special:FilePath/Swikee%20Kodok%20Oh.jpg?width=800"
+      },
+      {
+        "nama": "Srabi Solo",
+        "daerah": "Jawa",
+        "tanya": "Pilihan otomatis khas Jawa, mau coba?",
+        "harga": 30000,
+        "cariFoto": "Srabi Solo",
+        "kategoriApi": "Beef",
+        "foto": "https://commons.wikimedia.org/wiki/Special:FilePath/Srabi%20Solo.jpg?width=800"
+      },
+      {
+        "nama": "Tekwan",
+        "daerah": "Palembang",
+        "tanya": "Pilihan otomatis khas Palembang, mau coba?",
+        "harga": 30000,
+        "cariFoto": "Tekwan",
+        "kategoriApi": "Beef",
+        "foto": "https://commons.wikimedia.org/wiki/Special:FilePath/Tekwan.JPG?width=800"
+      },
+      {
+        "nama": "Cenil",
+        "daerah": "Nusantara",
+        "tanya": "Pilihan otomatis khas Nusantara, mau coba?",
+        "harga": 30000,
+        "cariFoto": "Cenil",
+        "kategoriApi": "Beef",
+        "foto": "https://commons.wikimedia.org/wiki/Special:FilePath/Cenil%20Khas%20Tulungagung.jpg?width=800"
+      },
+      {
+        "nama": "Cimol",
+        "daerah": "Nusantara",
+        "tanya": "Pilihan otomatis khas Nusantara, mau coba?",
+        "harga": 30000,
+        "cariFoto": "Cimol",
+        "kategoriApi": "Beef",
+        "foto": "https://commons.wikimedia.org/wiki/Special:FilePath/Cimol.jpg?width=800"
+      },
+      {
+        "nama": "Cilok",
+        "daerah": "Nusantara",
+        "tanya": "Pilihan otomatis khas Nusantara, mau coba?",
+        "harga": 30000,
+        "cariFoto": "Cilok",
+        "kategoriApi": "Beef",
+        "foto": "https://commons.wikimedia.org/wiki/Special:FilePath/Cilok.jpg?width=800"
+      },
+      {
+        "nama": "Sarang madu",
+        "daerah": "Nusantara",
+        "tanya": "Pilihan otomatis khas Nusantara, mau coba?",
+        "harga": 30000,
+        "cariFoto": "Sarang madu",
+        "kategoriApi": "Beef",
+        "foto": "https://commons.wikimedia.org/wiki/Special:FilePath/30.%20Carang%20madu%203.jpg?width=800"
+      },
+      {
+        "nama": "Dodol Betawi",
+        "daerah": "Betawi",
+        "tanya": "Pilihan otomatis khas Betawi, mau coba?",
+        "harga": 30000,
+        "cariFoto": "Dodol Betawi",
+        "kategoriApi": "Beef",
+        "foto": "https://commons.wikimedia.org/wiki/Special:FilePath/Dodol%20Betawi.JPG?width=800"
+      },
+      {
+        "nama": "timpan",
+        "daerah": "Nusantara",
+        "tanya": "Pilihan otomatis khas Nusantara, mau coba?",
+        "harga": 30000,
+        "cariFoto": "timpan",
+        "kategoriApi": "Beef",
+        "foto": "https://commons.wikimedia.org/wiki/Special:FilePath/Timphan.jpg?width=800"
+      },
+      {
+        "nama": "ayam tangkap",
+        "daerah": "Nusantara",
+        "tanya": "Pilihan otomatis khas Nusantara, mau coba?",
+        "harga": 35000,
+        "cariFoto": "ayam tangkap",
+        "kategoriApi": "Beef",
+        "foto": "https://commons.wikimedia.org/wiki/Special:FilePath/Masakan%20Khas%20Kota%20Aceh%20Ayam%20Tangkap.jpg?width=800"
+      },
+      {
+        "nama": "balado",
+        "daerah": "Nusantara",
+        "tanya": "Pilihan otomatis khas Nusantara, mau coba?",
+        "harga": 30000,
+        "cariFoto": "balado",
+        "kategoriApi": "Beef",
+        "foto": "https://commons.wikimedia.org/wiki/Special:FilePath/Talua%20balado.JPG?width=800"
+      },
+      {
+        "nama": "bir pletok",
+        "daerah": "Nusantara",
+        "tanya": "Pilihan otomatis khas Nusantara, mau coba?",
+        "harga": 30000,
+        "cariFoto": "bir pletok",
+        "kategoriApi": "Beef",
+        "foto": "https://commons.wikimedia.org/wiki/Special:FilePath/Bir%20Pletok.JPG?width=800"
+      },
+      {
+        "nama": "Doclang",
+        "daerah": "Nusantara",
+        "tanya": "Pilihan otomatis khas Nusantara, mau coba?",
+        "harga": 30000,
+        "cariFoto": "Doclang",
+        "kategoriApi": "Beef",
+        "foto": "https://commons.wikimedia.org/wiki/Special:FilePath/Kadaharan%20urang%20sunda.jpg?width=800"
+      },
+      {
+        "nama": "Garang Asem",
+        "daerah": "Nusantara",
+        "tanya": "Pilihan otomatis khas Nusantara, mau coba?",
+        "harga": 30000,
+        "cariFoto": "Garang Asem",
+        "kategoriApi": "Beef",
+        "foto": "https://commons.wikimedia.org/wiki/Special:FilePath/Garang%20asem%20Pj.JPG?width=800"
+      },
+      {
+        "nama": "Getuk goreng",
+        "daerah": "Nusantara",
+        "tanya": "Pilihan otomatis khas Nusantara, mau coba?",
+        "harga": 30000,
+        "cariFoto": "Getuk goreng",
+        "kategoriApi": "Beef",
+        "foto": "https://commons.wikimedia.org/wiki/Special:FilePath/Getuk%20goreng%20Sokaraja.jpg?width=800"
+      },
+      {
+        "nama": "Kapurung",
+        "daerah": "Bugis-Makassar",
+        "tanya": "Pilihan otomatis khas Bugis-Makassar, mau coba?",
+        "harga": 30000,
+        "cariFoto": "Kapurung",
+        "kategoriApi": "Beef",
+        "foto": "https://commons.wikimedia.org/wiki/Special:FilePath/Kapurung.jpg?width=800"
+      },
+      {
+        "nama": "Kerupuk kulit",
+        "daerah": "Nusantara",
+        "tanya": "Pilihan otomatis khas Nusantara, mau coba?",
+        "harga": 30000,
+        "cariFoto": "Kerupuk kulit",
+        "kategoriApi": "Beef",
+        "foto": "https://commons.wikimedia.org/wiki/Special:FilePath/Kerupuk%20kulit.JPG?width=800"
+      },
+      {
+        "nama": "Krecek",
+        "daerah": "Nusantara",
+        "tanya": "Pilihan otomatis khas Nusantara, mau coba?",
+        "harga": 30000,
+        "cariFoto": "Krecek",
+        "kategoriApi": "Beef",
+        "foto": "https://commons.wikimedia.org/wiki/Special:FilePath/Krecek%20Yogyakarta.jpg?width=800"
+      },
+      {
+        "nama": "kuah beulangong",
+        "daerah": "Nusantara",
+        "tanya": "Pilihan otomatis khas Nusantara, mau coba?",
+        "harga": 30000,
+        "cariFoto": "kuah beulangong",
+        "kategoriApi": "Beef",
+        "foto": "https://commons.wikimedia.org/wiki/Special:FilePath/Kuah%20Beulangong.JPG?width=800"
+      },
+      {
+        "nama": "Kuluban",
+        "daerah": "Nusantara",
+        "tanya": "Pilihan otomatis khas Nusantara, mau coba?",
+        "harga": 30000,
+        "cariFoto": "Kuluban",
+        "kategoriApi": "Beef",
+        "foto": "https://commons.wikimedia.org/wiki/Special:FilePath/Kuluban%20topped%20with%20Serundeng.jpg?width=800"
+      },
+      {
+        "nama": "Kuwah Pliëk U",
+        "daerah": "Nusantara",
+        "tanya": "Pilihan otomatis khas Nusantara, mau coba?",
+        "harga": 30000,
+        "cariFoto": "Kuwah Pliëk U",
+        "kategoriApi": "Beef",
+        "foto": "https://commons.wikimedia.org/wiki/Special:FilePath/Kuwah%20Pliek%20U.jpg?width=800"
+      },
+      {
+        "nama": "lampet",
+        "daerah": "Nusantara",
+        "tanya": "Pilihan otomatis khas Nusantara, mau coba?",
+        "harga": 30000,
+        "cariFoto": "lampet",
+        "kategoriApi": "Beef",
+        "foto": "https://commons.wikimedia.org/wiki/Special:FilePath/Lappet%20for%20Life.jpg?width=800"
+      },
+      {
+        "nama": "Ombus ombus",
+        "daerah": "Nusantara",
+        "tanya": "Pilihan otomatis khas Nusantara, mau coba?",
+        "harga": 30000,
+        "cariFoto": "Ombus ombus",
+        "kategoriApi": "Beef",
+        "foto": "https://commons.wikimedia.org/wiki/Special:FilePath/Ombus-ombus.png?width=800"
+      },
+      {
+        "nama": "Laksan",
+        "daerah": "Nusantara",
+        "tanya": "Pilihan otomatis khas Nusantara, mau coba?",
+        "harga": 30000,
+        "cariFoto": "Laksan",
+        "kategoriApi": "Beef",
+        "foto": "https://commons.wikimedia.org/wiki/Special:FilePath/Laksan%201.jpg?width=800"
+      },
+      {
+        "nama": "Lamang tapai",
+        "daerah": "Nusantara",
+        "tanya": "Pilihan otomatis khas Nusantara, mau coba?",
+        "harga": 30000,
+        "cariFoto": "Lamang tapai",
+        "kategoriApi": "Beef",
+        "foto": "https://commons.wikimedia.org/wiki/Special:FilePath/Lamang%20Tapai%201.jpg?width=800"
+      },
+      {
+        "nama": "Lema (makanan)",
+        "daerah": "Nusantara",
+        "tanya": "Pilihan otomatis khas Nusantara, mau coba?",
+        "harga": 30000,
+        "cariFoto": "Lema (makanan)",
+        "kategoriApi": "Beef",
+        "foto": "https://commons.wikimedia.org/wiki/Special:FilePath/Lema%20Kepahiang.jpg?width=800"
+      },
+      {
+        "nama": "Madumongso",
+        "daerah": "Nusantara",
+        "tanya": "Pilihan otomatis khas Nusantara, mau coba?",
+        "harga": 30000,
+        "cariFoto": "Madumongso",
+        "kategoriApi": "Beef",
+        "foto": "https://commons.wikimedia.org/wiki/Special:FilePath/Madu%20Mongso.JPG?width=800"
+      },
+      {
+        "nama": "mendol",
+        "daerah": "Nusantara",
+        "tanya": "Pilihan otomatis khas Nusantara, mau coba?",
+        "harga": 30000,
+        "cariFoto": "mendol",
+        "kategoriApi": "Beef",
+        "foto": "https://commons.wikimedia.org/wiki/Special:FilePath/BUMBU%20MENDOL.png?width=800"
+      },
+      {
+        "nama": "Menjes",
+        "daerah": "Nusantara",
+        "tanya": "Pilihan otomatis khas Nusantara, mau coba?",
+        "harga": 30000,
+        "cariFoto": "Menjes",
+        "kategoriApi": "Beef",
+        "foto": "https://commons.wikimedia.org/wiki/Special:FilePath/Menjes%20kacang%20Malang%20goreng.JPG?width=800"
+      },
+      {
+        "nama": "Mi ongklok",
+        "daerah": "Nusantara",
+        "tanya": "Pilihan otomatis khas Nusantara, mau coba?",
+        "harga": 30000,
+        "cariFoto": "Mi ongklok",
+        "kategoriApi": "Beef",
+        "foto": "https://commons.wikimedia.org/wiki/Special:FilePath/Mi%20ongklok%20Wonosobo.JPG?width=800"
+      },
+      {
+        "nama": "Nasi gandul",
+        "daerah": "Nusantara",
+        "tanya": "Pilihan otomatis khas Nusantara, mau coba?",
+        "harga": 30000,
+        "cariFoto": "Nasi gandul",
+        "kategoriApi": "Beef",
+        "foto": "https://commons.wikimedia.org/wiki/Special:FilePath/Nasi%20Gandul%202.jpg?width=800"
+      },
+      {
+        "nama": "Nasi jagung",
+        "daerah": "Nusantara",
+        "tanya": "Pilihan otomatis khas Nusantara, mau coba?",
+        "harga": 30000,
+        "cariFoto": "Nasi jagung",
+        "kategoriApi": "Beef",
+        "foto": "https://commons.wikimedia.org/wiki/Special:FilePath/Nasi%20jagung%20130116-33814%20bli.JPG?width=800"
+      },
+      {
+        "nama": "nasi tempong",
+        "daerah": "Nusantara",
+        "tanya": "Pilihan otomatis khas Nusantara, mau coba?",
+        "harga": 30000,
+        "cariFoto": "nasi tempong",
+        "kategoriApi": "Beef",
+        "foto": "https://commons.wikimedia.org/wiki/Special:FilePath/Nasi%20tempong%20ikan%20goreng%203.jpg?width=800"
+      },
+      {
+        "nama": "nopia",
+        "daerah": "Nusantara",
+        "tanya": "Pilihan otomatis khas Nusantara, mau coba?",
+        "harga": 30000,
+        "cariFoto": "nopia",
+        "kategoriApi": "Beef",
+        "foto": "https://commons.wikimedia.org/wiki/Special:FilePath/Nopia%20Potong.jpg?width=800"
+      },
+      {
+        "nama": "Pindang Serani",
+        "daerah": "Palembang",
+        "tanya": "Pilihan otomatis khas Palembang, mau coba?",
+        "harga": 35000,
+        "cariFoto": "Pindang Serani",
+        "kategoriApi": "Beef",
+        "foto": "https://commons.wikimedia.org/wiki/Special:FilePath/Pindang%20serani%20170526-5307134%20krm.JPG?width=800"
+      },
+      {
+        "nama": "rica-rica",
+        "daerah": "Nusantara",
+        "tanya": "Pilihan otomatis khas Nusantara, mau coba?",
+        "harga": 30000,
+        "cariFoto": "rica-rica",
+        "kategoriApi": "Beef",
+        "foto": "https://commons.wikimedia.org/wiki/Special:FilePath/Sambal%20rica.JPG?width=800"
+      },
+      {
+        "nama": "Rujak Manis",
+        "daerah": "Nusantara",
+        "tanya": "Pilihan otomatis khas Nusantara, mau coba?",
+        "harga": 30000,
+        "cariFoto": "Rujak Manis",
+        "kategoriApi": "Beef",
+        "foto": "https://commons.wikimedia.org/wiki/Special:FilePath/Rujak%20manis.jpg?width=800"
+      },
+      {
+        "nama": "Sambal goreng",
+        "daerah": "Nusantara",
+        "tanya": "Pilihan otomatis khas Nusantara, mau coba?",
+        "harga": 30000,
+        "cariFoto": "Sambal goreng",
+        "kategoriApi": "Beef",
+        "foto": "https://commons.wikimedia.org/wiki/Special:FilePath/Sambal%20Goreng%20Kentang.jpg?width=800"
+      },
+      {
+        "nama": "kepayang",
+        "daerah": "Nusantara",
+        "tanya": "Pilihan otomatis khas Nusantara, mau coba?",
+        "harga": 30000,
+        "cariFoto": "kepayang",
+        "kategoriApi": "Beef",
+        "foto": "https://commons.wikimedia.org/wiki/Special:FilePath/Pangium%20edule%20Keluak.jpg?width=800"
+      },
+      {
+        "nama": "Soto Betawi",
+        "daerah": "Betawi",
+        "tanya": "Pilihan otomatis khas Betawi, mau coba?",
+        "harga": 35000,
+        "cariFoto": "Soto Betawi",
+        "kategoriApi": "Beef",
+        "foto": "https://commons.wikimedia.org/wiki/Special:FilePath/SOTO%20BETAWI.jpg?width=800"
+      },
+      {
+        "nama": "Soto Jepara",
+        "daerah": "Nusantara",
+        "tanya": "Pilihan otomatis khas Nusantara, mau coba?",
+        "harga": 35000,
+        "cariFoto": "Soto Jepara",
+        "kategoriApi": "Beef",
+        "foto": "https://commons.wikimedia.org/wiki/Special:FilePath/Sotoayam.jpg?width=800"
+      },
+      {
+        "nama": "Soto Kudus",
+        "daerah": "Nusantara",
+        "tanya": "Pilihan otomatis khas Nusantara, mau coba?",
+        "harga": 35000,
+        "cariFoto": "Soto Kudus",
+        "kategoriApi": "Beef",
+        "foto": "https://commons.wikimedia.org/wiki/Special:FilePath/Soto%20Kudus%20nasi.JPG?width=800"
+      },
+      {
+        "nama": "Suwar-suwir",
+        "daerah": "Nusantara",
+        "tanya": "Pilihan otomatis khas Nusantara, mau coba?",
+        "harga": 30000,
+        "cariFoto": "Suwar-suwir",
+        "kategoriApi": "Beef",
+        "foto": "https://commons.wikimedia.org/wiki/Special:FilePath/Suwar-suwir%20Sari%20Rasa.jpg?width=800"
+      },
+      {
+        "nama": "Pakasam",
+        "daerah": "Nusantara",
+        "tanya": "Pilihan otomatis khas Nusantara, mau coba?",
+        "harga": 30000,
+        "cariFoto": "Pakasam",
+        "kategoriApi": "Beef",
+        "foto": "https://commons.wikimedia.org/wiki/Special:FilePath/Iwak%20Pakasam%20Basanga.JPG?width=800"
+      },
+      {
+        "nama": "seruit",
+        "daerah": "Nusantara",
+        "tanya": "Pilihan otomatis khas Nusantara, mau coba?",
+        "harga": 30000,
+        "cariFoto": "seruit",
+        "kategoriApi": "Beef",
+        "foto": "https://commons.wikimedia.org/wiki/Special:FilePath/Sambal%20seruit%20dan%20ikan%20bakar.jpg?width=800"
+      },
+      {
+        "nama": "lepet jagung",
+        "daerah": "Nusantara",
+        "tanya": "Pilihan otomatis khas Nusantara, mau coba?",
+        "harga": 30000,
+        "cariFoto": "lepet jagung",
+        "kategoriApi": "Beef",
+        "foto": "https://commons.wikimedia.org/wiki/Special:FilePath/Lepetjagung%20Pj%20DSC%206536.jpg?width=800"
+      },
+      {
+        "nama": "rujak kuah pindang",
+        "daerah": "Palembang",
+        "tanya": "Pilihan otomatis khas Palembang, mau coba?",
+        "harga": 35000,
+        "cariFoto": "rujak kuah pindang",
+        "kategoriApi": "Beef",
+        "foto": "https://commons.wikimedia.org/wiki/Special:FilePath/Rujak%20kuah%20pindang.jpg?width=800"
+      },
+      {
+        "nama": "lentog",
+        "daerah": "Nusantara",
+        "tanya": "Pilihan otomatis khas Nusantara, mau coba?",
+        "harga": 30000,
+        "cariFoto": "lentog",
+        "kategoriApi": "Beef",
+        "foto": "https://commons.wikimedia.org/wiki/Special:FilePath/Lentog.jpg?width=800"
+      },
+      {
+        "nama": "rujak soto",
+        "daerah": "Nusantara",
+        "tanya": "Pilihan otomatis khas Nusantara, mau coba?",
+        "harga": 35000,
+        "cariFoto": "rujak soto",
+        "kategoriApi": "Beef",
+        "foto": "https://commons.wikimedia.org/wiki/Special:FilePath/Hidangan%20Rujak%20Soto.jpg?width=800"
+      },
+      {
+        "nama": "Arem-Arem",
+        "daerah": "Nusantara",
+        "tanya": "Pilihan otomatis khas Nusantara, mau coba?",
+        "harga": 30000,
+        "cariFoto": "Arem-Arem",
+        "kategoriApi": "Beef",
+        "foto": "https://commons.wikimedia.org/wiki/Special:FilePath/Arem-arem.JPG?width=800"
+      },
+      {
+        "nama": "tahu aci",
+        "daerah": "Nusantara",
+        "tanya": "Pilihan otomatis khas Nusantara, mau coba?",
+        "harga": 30000,
+        "cariFoto": "tahu aci",
+        "kategoriApi": "Beef",
+        "foto": "https://commons.wikimedia.org/wiki/Special:FilePath/Tahu%20Acie.png?width=800"
+      },
+      {
+        "nama": "cipera",
+        "daerah": "Nusantara",
+        "tanya": "Pilihan otomatis khas Nusantara, mau coba?",
+        "harga": 30000,
+        "cariFoto": "cipera",
+        "kategoriApi": "Beef",
+        "foto": "https://commons.wikimedia.org/wiki/Special:FilePath/Gulai%20Manuk%20Cipera%20khas%20karo.jpg?width=800"
+      },
+      {
+        "nama": "Lapek bugih",
+        "daerah": "Nusantara",
+        "tanya": "Pilihan otomatis khas Nusantara, mau coba?",
+        "harga": 30000,
+        "cariFoto": "Lapek bugih",
+        "kategoriApi": "Beef",
+        "foto": "https://commons.wikimedia.org/wiki/Special:FilePath/Lapek%20Bugih%201.jpg?width=800"
+      },
+      {
+        "nama": "nasi minyak",
+        "daerah": "Nusantara",
+        "tanya": "Pilihan otomatis khas Nusantara, mau coba?",
+        "harga": 30000,
+        "cariFoto": "nasi minyak",
+        "kategoriApi": "Beef",
+        "foto": "https://commons.wikimedia.org/wiki/Special:FilePath/Nasi%20Minyak%20Palembang%201.jpg?width=800"
+      },
+      {
+        "nama": "Anyang",
+        "daerah": "Nusantara",
+        "tanya": "Pilihan otomatis khas Nusantara, mau coba?",
+        "harga": 30000,
+        "cariFoto": "Anyang",
+        "kategoriApi": "Beef",
+        "foto": "https://commons.wikimedia.org/wiki/Special:FilePath/Anyang%201.jpg?width=800"
+      },
+      {
+        "nama": "babi guling",
+        "daerah": "Nusantara",
+        "tanya": "Pilihan otomatis khas Nusantara, mau coba?",
+        "harga": 30000,
+        "cariFoto": "babi guling",
+        "kategoriApi": "Beef",
+        "foto": "https://commons.wikimedia.org/wiki/Special:FilePath/Babi%20Guling.jpg?width=800"
+      },
+      {
+        "nama": "apang",
+        "daerah": "Nusantara",
+        "tanya": "Pilihan otomatis khas Nusantara, mau coba?",
+        "harga": 30000,
+        "cariFoto": "apang",
+        "kategoriApi": "Beef",
+        "foto": "https://commons.wikimedia.org/wiki/Special:FilePath/Apang%20Colo.jpg?width=800"
+      },
+      {
+        "nama": "Pindang Patin",
+        "daerah": "Palembang",
+        "tanya": "Pilihan otomatis khas Palembang, mau coba?",
+        "harga": 35000,
+        "cariFoto": "Pindang Patin",
+        "kategoriApi": "Beef",
+        "foto": "https://commons.wikimedia.org/wiki/Special:FilePath/Pindang%20Patin%20Palembang%202.jpg?width=800"
+      },
+      {
+        "nama": "Bolang-baling",
+        "daerah": "Bali",
+        "tanya": "Pilihan otomatis khas Bali, mau coba?",
+        "harga": 30000,
+        "cariFoto": "Bolang-baling",
+        "kategoriApi": "Beef",
+        "foto": "https://commons.wikimedia.org/wiki/Special:FilePath/37.%20Gembukan%201.jpg?width=800"
+      },
+      {
+        "nama": "kacimuih",
+        "daerah": "Nusantara",
+        "tanya": "Pilihan otomatis khas Nusantara, mau coba?",
+        "harga": 30000,
+        "cariFoto": "kacimuih",
+        "kategoriApi": "Beef",
+        "foto": "https://commons.wikimedia.org/wiki/Special:FilePath/Kacimuih%201.jpg?width=800"
+      },
+      {
+        "nama": "Sapo tahu",
+        "daerah": "Nusantara",
+        "tanya": "Pilihan otomatis khas Nusantara, mau coba?",
+        "harga": 30000,
+        "cariFoto": "Sapo tahu",
+        "kategoriApi": "Beef",
+        "foto": "https://commons.wikimedia.org/wiki/Special:FilePath/IndonesianFood%20SapoTauhu.JPG?width=800"
+      },
+      {
+        "nama": "Bhoi",
+        "daerah": "Nusantara",
+        "tanya": "Pilihan otomatis khas Nusantara, mau coba?",
+        "harga": 30000,
+        "cariFoto": "Bhoi",
+        "kategoriApi": "Beef",
+        "foto": "https://commons.wikimedia.org/wiki/Special:FilePath/Bh%C3%B4i.JPG?width=800"
+      },
+      {
+        "nama": "asinan Bogor",
+        "daerah": "Nusantara",
+        "tanya": "Pilihan otomatis khas Nusantara, mau coba?",
+        "harga": 30000,
+        "cariFoto": "asinan Bogor",
+        "kategoriApi": "Beef",
+        "foto": "https://commons.wikimedia.org/wiki/Special:FilePath/Asinan%20Bogor.JPG?width=800"
+      },
+      {
+        "nama": "biapong",
+        "daerah": "Nusantara",
+        "tanya": "Pilihan otomatis khas Nusantara, mau coba?",
+        "harga": 30000,
+        "cariFoto": "biapong",
+        "kategoriApi": "Beef",
+        "foto": "https://commons.wikimedia.org/wiki/Special:FilePath/Biapong%20Unti%20Kelapa.jpg?width=800"
+      },
+      {
+        "nama": "jenang krasikan",
+        "daerah": "Nusantara",
+        "tanya": "Pilihan otomatis khas Nusantara, mau coba?",
+        "harga": 35000,
+        "cariFoto": "jenang krasikan",
+        "kategoriApi": "Beef",
+        "foto": "https://commons.wikimedia.org/wiki/Special:FilePath/32.%20Jenang%20krasikan%202.jpg?width=800"
+      },
+      {
+        "nama": "jenang grendul",
+        "daerah": "Nusantara",
+        "tanya": "Pilihan otomatis khas Nusantara, mau coba?",
+        "harga": 30000,
+        "cariFoto": "jenang grendul",
+        "kategoriApi": "Beef",
+        "foto": "https://commons.wikimedia.org/wiki/Special:FilePath/DSC%200083%20-%20Jenang%20sumsum%2C%20Jenang%20grendul%2C%20Mutiara.jpg?width=800"
+      },
+      {
+        "nama": "nasi jaha",
+        "daerah": "Nusantara",
+        "tanya": "Pilihan otomatis khas Nusantara, mau coba?",
+        "harga": 30000,
+        "cariFoto": "nasi jaha",
+        "kategoriApi": "Beef",
+        "foto": "https://commons.wikimedia.org/wiki/Special:FilePath/Nasi%20Jaha%20%28Nasi%20Bulu%29.jpg?width=800"
+      },
+      {
+        "nama": "rendang lokan",
+        "daerah": "Minang",
+        "tanya": "Pilihan otomatis khas Minang, mau coba?",
+        "harga": 35000,
+        "cariFoto": "rendang lokan",
+        "kategoriApi": "Beef",
+        "foto": "https://commons.wikimedia.org/wiki/Special:FilePath/Randang%20Lokan%202.jpg?width=800"
+      },
+      {
+        "nama": "sayur besan",
+        "daerah": "Nusantara",
+        "tanya": "Pilihan otomatis khas Nusantara, mau coba?",
+        "harga": 30000,
+        "cariFoto": "sayur besan",
+        "kategoriApi": "Beef",
+        "foto": "https://commons.wikimedia.org/wiki/Special:FilePath/Sayur%20B%C3%A8san%201.jpg?width=800"
+      },
+      {
+        "nama": "Pancong",
+        "daerah": "Nusantara",
+        "tanya": "Pilihan otomatis khas Nusantara, mau coba?",
+        "harga": 30000,
+        "cariFoto": "Pancong",
+        "kategoriApi": "Beef",
+        "foto": "https://commons.wikimedia.org/wiki/Special:FilePath/Kue%20pancung.JPG?width=800"
+      },
+      {
+        "nama": "Manuk labakh",
+        "daerah": "Nusantara",
+        "tanya": "Pilihan otomatis khas Nusantara, mau coba?",
+        "harga": 30000,
+        "cariFoto": "Manuk labakh",
+        "kategoriApi": "Beef",
+        "foto": "https://commons.wikimedia.org/wiki/Special:FilePath/Manuk%20Labar.jpg?width=800"
+      },
+      {
+        "nama": "gabus pucung",
+        "daerah": "Nusantara",
+        "tanya": "Pilihan otomatis khas Nusantara, mau coba?",
+        "harga": 30000,
+        "cariFoto": "gabus pucung",
+        "kategoriApi": "Beef",
+        "foto": "https://commons.wikimedia.org/wiki/Special:FilePath/Gabus%20Pucung%201.jpg?width=800"
+      },
+      {
+        "nama": "Bipang Jangkar",
+        "daerah": "Nusantara",
+        "tanya": "Pilihan otomatis khas Nusantara, mau coba?",
+        "harga": 30000,
+        "cariFoto": "Bipang Jangkar",
+        "kategoriApi": "Beef",
+        "foto": "https://commons.wikimedia.org/wiki/Special:FilePath/Jipang%20beras%20snack.jpg?width=800"
+      },
+      {
+        "nama": "Rendang Talua",
+        "daerah": "Minang",
+        "tanya": "Pilihan otomatis khas Minang, mau coba?",
+        "harga": 35000,
+        "cariFoto": "Rendang Talua",
+        "kategoriApi": "Beef",
+        "foto": "https://commons.wikimedia.org/wiki/Special:FilePath/Randang%20talua%20kariang.jpg?width=800"
+      },
+      {
+        "nama": "Cilung",
+        "daerah": "Nusantara",
+        "tanya": "Pilihan otomatis khas Nusantara, mau coba?",
+        "harga": 30000,
+        "cariFoto": "Cilung",
+        "kategoriApi": "Beef",
+        "foto": "https://commons.wikimedia.org/wiki/Special:FilePath/Cilung%20Foto%201.jpg?width=800"
+      },
+      {
+        "nama": "man reman",
+        "daerah": "Nusantara",
+        "tanya": "Pilihan otomatis khas Nusantara, mau coba?",
+        "harga": 30000,
+        "cariFoto": "man reman",
+        "kategoriApi": "Beef",
+        "foto": "https://commons.wikimedia.org/wiki/Special:FilePath/Man-Reman%20khas%20Kalianget%20-%20Sumenep%2002.jpg?width=800"
+      },
+      {
+        "nama": "sempol",
+        "daerah": "Nusantara",
+        "tanya": "Pilihan otomatis khas Nusantara, mau coba?",
+        "harga": 30000,
+        "cariFoto": "sempol",
+        "kategoriApi": "Beef",
+        "foto": "https://commons.wikimedia.org/wiki/Special:FilePath/Sempol%20Beku%20di%20Car%20Free%20Day%20Jombang-1.jpg?width=800"
+      },
+      {
+        "nama": "Gatot",
+        "daerah": "Nusantara",
+        "tanya": "Pilihan otomatis khas Nusantara, mau coba?",
+        "harga": 30000,
+        "cariFoto": "Gatot",
+        "kategoriApi": "Beef",
+        "foto": "https://commons.wikimedia.org/wiki/Special:FilePath/19.%20Gathot%202.jpg?width=800"
+      },
+      {
+        "nama": "nasi guri",
+        "daerah": "Nusantara",
+        "tanya": "Pilihan otomatis khas Nusantara, mau coba?",
+        "harga": 30000,
+        "cariFoto": "nasi guri",
+        "kategoriApi": "Beef",
+        "foto": "https://commons.wikimedia.org/wiki/Special:FilePath/Nasi%20Gurih%20Khas%20Medan.jpg?width=800"
+      },
+      {
+        "nama": "tauto Pekalongan",
+        "daerah": "Nusantara",
+        "tanya": "Pilihan otomatis khas Nusantara, mau coba?",
+        "harga": 30000,
+        "cariFoto": "tauto Pekalongan",
+        "kategoriApi": "Beef",
+        "foto": "https://commons.wikimedia.org/wiki/Special:FilePath/Soto%20Pekalongan.jpg?width=800"
+      },
+      {
+        "nama": "tanggo-tanggo",
+        "daerah": "Nusantara",
+        "tanya": "Pilihan otomatis khas Nusantara, mau coba?",
+        "harga": 30000,
+        "cariFoto": "tanggo-tanggo",
+        "kategoriApi": "Beef",
+        "foto": "https://commons.wikimedia.org/wiki/Special:FilePath/Saksang%202.JPG?width=800"
+      },
+      {
+        "nama": "kelemben",
+        "daerah": "Nusantara",
+        "tanya": "Pilihan otomatis khas Nusantara, mau coba?",
+        "harga": 30000,
+        "cariFoto": "kelemben",
+        "kategoriApi": "Beef",
+        "foto": "https://commons.wikimedia.org/wiki/Special:FilePath/Birthday%20cake.jpg?width=800"
+      },
+      {
+        "nama": "pelleng",
+        "daerah": "Nusantara",
+        "tanya": "Pilihan otomatis khas Nusantara, mau coba?",
+        "harga": 30000,
+        "cariFoto": "pelleng",
+        "kategoriApi": "Beef",
+        "foto": "https://commons.wikimedia.org/wiki/Special:FilePath/Pelleng.jpg?width=800"
+      },
+      {
+        "nama": "tabheg",
+        "daerah": "Nusantara",
+        "tanya": "Pilihan otomatis khas Nusantara, mau coba?",
+        "harga": 30000,
+        "cariFoto": "tabheg",
+        "kategoriApi": "Beef",
+        "foto": "https://commons.wikimedia.org/wiki/Special:FilePath/Nasi%20tabheg.%20Tiap%20gulung%20nasi%20tabheg%20bisa%20mencapai%20panjang%201-2%20meter..jpg?width=800"
+      },
+      {
+        "nama": "Ayam kecap",
+        "daerah": "Nusantara",
+        "tanya": "Pilihan otomatis khas Nusantara, mau coba?",
+        "harga": 35000,
+        "cariFoto": "Ayam kecap",
+        "kategoriApi": "Beef",
+        "foto": "https://commons.wikimedia.org/wiki/Special:FilePath/Ayam%20masak%20kicap.jpg?width=800"
+      },
+      {
+        "nama": "Babi kecap",
+        "daerah": "Nusantara",
+        "tanya": "Pilihan otomatis khas Nusantara, mau coba?",
+        "harga": 30000,
+        "cariFoto": "Babi kecap",
+        "kategoriApi": "Beef",
+        "foto": "https://commons.wikimedia.org/wiki/Special:FilePath/Babi%20kecap%201.jpg?width=800"
+      },
+      {
+        "nama": "Sekba",
+        "daerah": "Nusantara",
+        "tanya": "Pilihan otomatis khas Nusantara, mau coba?",
+        "harga": 30000,
+        "cariFoto": "Sekba",
+        "kategoriApi": "Beef",
+        "foto": "https://commons.wikimedia.org/wiki/Special:FilePath/Sekba%203.jpg?width=800"
+      },
+      {
+        "nama": "Jadah",
+        "daerah": "Nusantara",
+        "tanya": "Pilihan otomatis khas Nusantara, mau coba?",
+        "harga": 30000,
+        "cariFoto": "Jadah",
+        "kategoriApi": "Beef",
+        "foto": "https://commons.wikimedia.org/wiki/Special:FilePath/Jadah%20ketan%20putih.jpg?width=800"
+      },
+      {
+        "nama": "gepuk",
+        "daerah": "Nusantara",
+        "tanya": "Pilihan otomatis khas Nusantara, mau coba?",
+        "harga": 30000,
+        "cariFoto": "gepuk",
+        "kategoriApi": "Beef",
+        "foto": "https://commons.wikimedia.org/wiki/Special:FilePath/Empal%20Daging.jpg?width=800"
+      },
+      {
+        "nama": "Nasi padang",
+        "daerah": "Minang",
+        "tanya": "Pilihan otomatis khas Minang, mau coba?",
+        "harga": 30000,
+        "cariFoto": "Nasi padang",
+        "kategoriApi": "Beef",
+        "foto": "https://commons.wikimedia.org/wiki/Special:FilePath/Nasi%20padang.jpg?width=800"
+      },
+      {
+        "nama": "Gablog",
+        "daerah": "Nusantara",
+        "tanya": "Pilihan otomatis khas Nusantara, mau coba?",
+        "harga": 30000,
+        "cariFoto": "Gablog",
+        "kategoriApi": "Beef",
+        "foto": "https://commons.wikimedia.org/wiki/Special:FilePath/Nasi%20gablok%20khas%20Tawangmangu%20Karanganyar.jpg?width=800"
+      },
+      {
+        "nama": "Bulung",
+        "daerah": "Nusantara",
+        "tanya": "Pilihan otomatis khas Nusantara, mau coba?",
+        "harga": 30000,
+        "cariFoto": "Bulung",
+        "kategoriApi": "Beef",
+        "foto": "https://commons.wikimedia.org/wiki/Special:FilePath/Bulung.jpg?width=800"
+      },
+      {
+        "nama": "ayam goreng Kalasan",
+        "daerah": "Nusantara",
+        "tanya": "Pilihan otomatis khas Nusantara, mau coba?",
+        "harga": 35000,
+        "cariFoto": "ayam goreng Kalasan",
+        "kategoriApi": "Beef",
+        "foto": "https://commons.wikimedia.org/wiki/Special:FilePath/Ayam%20goreng%20kalasan.JPG?width=800"
+      },
+      {
+        "nama": "Babi panggang karo",
+        "daerah": "Nusantara",
+        "tanya": "Pilihan otomatis khas Nusantara, mau coba?",
+        "harga": 30000,
+        "cariFoto": "Babi panggang karo",
+        "kategoriApi": "Beef",
+        "foto": "https://commons.wikimedia.org/wiki/Special:FilePath/Babi%20Panggang%20Karo%20%28BPK%29.jpg?width=800"
+      },
+      {
+        "nama": "Bugis",
+        "daerah": "Bugis-Makassar",
+        "tanya": "Pilihan otomatis khas Bugis-Makassar, mau coba?",
+        "harga": 30000,
+        "cariFoto": "Bugis",
+        "kategoriApi": "Beef",
+        "foto": "https://commons.wikimedia.org/wiki/Special:FilePath/Bugis%20Isi%20Kelapa.JPG?width=800"
+      },
+      {
+        "nama": "Selat Solo",
+        "daerah": "Jawa",
+        "tanya": "Pilihan otomatis khas Jawa, mau coba?",
+        "harga": 30000,
+        "cariFoto": "Selat Solo",
+        "kategoriApi": "Beef",
+        "foto": "https://commons.wikimedia.org/wiki/Special:FilePath/Selat%20Solo.jpg?width=800"
+      }
+    ],
+    "maklam": [
+      {
+        "nama": "sate Tegal",
+        "daerah": "Nusantara",
+        "tanya": "Pilihan otomatis khas Nusantara, mau coba?",
+        "harga": 30000,
+        "cariFoto": "sate Tegal",
+        "kategoriApi": "Chicken",
+        "foto": "https://commons.wikimedia.org/wiki/Special:FilePath/Sat%C3%A9%20kambing%20%282%29.jpg?width=800"
+      },
+      {
+        "nama": "Martabak Aceh",
+        "daerah": "Nusantara",
+        "tanya": "Pilihan otomatis khas Nusantara, mau coba?",
+        "harga": 30000,
+        "cariFoto": "Martabak Aceh",
+        "kategoriApi": "Chicken",
+        "foto": "https://commons.wikimedia.org/wiki/Special:FilePath/Martabak%20Aceh.jpg?width=800"
+      },
+      {
+        "nama": "Sate buntel",
+        "daerah": "Nusantara",
+        "tanya": "Pilihan otomatis khas Nusantara, mau coba?",
+        "harga": 30000,
+        "cariFoto": "Sate buntel",
+        "kategoriApi": "Chicken",
+        "foto": "https://commons.wikimedia.org/wiki/Special:FilePath/Sate%20Buntel.jpg?width=800"
+      },
+      {
+        "nama": "sate Kerbau Kudus",
+        "daerah": "Nusantara",
+        "tanya": "Pilihan otomatis khas Nusantara, mau coba?",
+        "harga": 30000,
+        "cariFoto": "sate Kerbau Kudus",
+        "kategoriApi": "Chicken",
+        "foto": "https://commons.wikimedia.org/wiki/Special:FilePath/Warung%20makan%20sate%20kerbau%20sapi%20Jepara.JPG?width=800"
+      },
+      {
+        "nama": "sate madura",
+        "daerah": "Nusantara",
+        "tanya": "Pilihan otomatis khas Nusantara, mau coba?",
+        "harga": 30000,
+        "cariFoto": "sate madura",
+        "kategoriApi": "Chicken",
+        "foto": "https://commons.wikimedia.org/wiki/Special:FilePath/Sate%20Ponorogo.jpg?width=800"
+      },
+      {
+        "nama": "sate kambing muda",
+        "daerah": "Nusantara",
+        "tanya": "Pilihan otomatis khas Nusantara, mau coba?",
+        "harga": 30000,
+        "cariFoto": "sate kambing muda",
+        "kategoriApi": "Chicken",
+        "foto": "https://commons.wikimedia.org/wiki/Special:FilePath/Sate%20kambing%20dan%20nasi.jpg?width=800"
+      },
+      {
+        "nama": "sambal goreng udang",
+        "daerah": "Nusantara",
+        "tanya": "Pilihan otomatis khas Nusantara, mau coba?",
+        "harga": 75000,
+        "cariFoto": "sambal goreng udang",
+        "kategoriApi": "Seafood",
+        "foto": "https://commons.wikimedia.org/wiki/Special:FilePath/Udang%20balado%20masakan%20Padang.jpg?width=800"
+      },
+      {
+        "nama": "sate burung pipit",
+        "daerah": "Nusantara",
+        "tanya": "Pilihan otomatis khas Nusantara, mau coba?",
+        "harga": 30000,
+        "cariFoto": "sate burung pipit",
+        "kategoriApi": "Chicken",
+        "foto": "https://commons.wikimedia.org/wiki/Special:FilePath/Sate%20Emprit.jpg?width=800"
+      },
+      {
+        "nama": "sate kikil",
+        "daerah": "Nusantara",
+        "tanya": "Pilihan otomatis khas Nusantara, mau coba?",
+        "harga": 30000,
+        "cariFoto": "sate kikil",
+        "kategoriApi": "Chicken",
+        "foto": "https://commons.wikimedia.org/wiki/Special:FilePath/Sate%20kikil%20Pasar%20Baru.JPG?width=800"
+      },
+      {
+        "nama": "Sate keong",
+        "daerah": "Nusantara",
+        "tanya": "Pilihan otomatis khas Nusantara, mau coba?",
+        "harga": 30000,
+        "cariFoto": "Sate keong",
+        "kategoriApi": "Chicken",
+        "foto": "https://commons.wikimedia.org/wiki/Special:FilePath/Sate%20Keong.jpg?width=800"
+      },
+      {
+        "nama": "pempek lenggang",
+        "daerah": "Palembang",
+        "tanya": "Pilihan otomatis khas Palembang, mau coba?",
+        "harga": 30000,
+        "cariFoto": "pempek lenggang",
+        "kategoriApi": "Chicken",
+        "foto": "https://commons.wikimedia.org/wiki/Special:FilePath/Lezatnya%20Lenggang%20Panggang%20di%20Pempek%20Pak%20Raden.jpg?width=800"
+      },
+      {
+        "nama": "sate komo",
+        "daerah": "Nusantara",
+        "tanya": "Pilihan otomatis khas Nusantara, mau coba?",
+        "harga": 30000,
+        "cariFoto": "sate komo",
+        "kategoriApi": "Chicken",
+        "foto": "https://commons.wikimedia.org/wiki/Special:FilePath/Empat%20tusuk%20sate%20komoh.png?width=800"
+      },
+      {
+        "nama": "sate taichan",
+        "daerah": "Nusantara",
+        "tanya": "Pilihan otomatis khas Nusantara, mau coba?",
+        "harga": 30000,
+        "cariFoto": "sate taichan",
+        "kategoriApi": "Chicken",
+        "foto": "https://commons.wikimedia.org/wiki/Special:FilePath/Sate%20Taichan.jpg?width=800"
+      },
+      {
+        "nama": "martabak Mesir",
+        "daerah": "Nusantara",
+        "tanya": "Pilihan otomatis khas Nusantara, mau coba?",
+        "harga": 30000,
+        "cariFoto": "martabak Mesir",
+        "kategoriApi": "Chicken",
+        "foto": "https://commons.wikimedia.org/wiki/Special:FilePath/Martabak%20kubang%202.jpg?width=800"
+      },
+      {
+        "nama": "sate danguang-danguang",
+        "daerah": "Nusantara",
+        "tanya": "Pilihan otomatis khas Nusantara, mau coba?",
+        "harga": 30000,
+        "cariFoto": "sate danguang-danguang",
+        "kategoriApi": "Chicken",
+        "foto": "https://commons.wikimedia.org/wiki/Special:FilePath/Sate%20Danguang-danguang%201.jpg?width=800"
+      }
+    ],
+    "dessert": [
+      {
+        "nama": "bingka",
+        "daerah": "Banjar",
+        "tanya": "Pilihan otomatis khas Banjar, mau coba?",
+        "harga": 20000,
+        "cariFoto": "bingka",
+        "kategoriApi": "Dessert",
+        "foto": "https://commons.wikimedia.org/wiki/Special:FilePath/Bikang%20Gula%20Habang%20001.jpg?width=800"
+      },
+      {
+        "nama": "kue lumpur",
+        "daerah": "Nusantara",
+        "tanya": "Pilihan otomatis khas Nusantara, mau coba?",
+        "harga": 20000,
+        "cariFoto": "kue lumpur",
+        "kategoriApi": "Dessert",
+        "foto": "https://commons.wikimedia.org/wiki/Special:FilePath/Kue%20Lumpur.jpg?width=800"
+      },
+      {
+        "nama": "kue akar kelapa",
+        "daerah": "Nusantara",
+        "tanya": "Pilihan otomatis khas Nusantara, mau coba?",
+        "harga": 20000,
+        "cariFoto": "kue akar kelapa",
+        "kategoriApi": "Dessert",
+        "foto": "https://commons.wikimedia.org/wiki/Special:FilePath/Akar%20Pinang%20001.jpg?width=800"
+      },
+      {
+        "nama": "bikang",
+        "daerah": "Nusantara",
+        "tanya": "Pilihan otomatis khas Nusantara, mau coba?",
+        "harga": 20000,
+        "cariFoto": "bikang",
+        "kategoriApi": "Dessert",
+        "foto": "https://commons.wikimedia.org/wiki/Special:FilePath/Bikang%20Side%20View.jpg?width=800"
+      },
+      {
+        "nama": "Kue satu",
+        "daerah": "Nusantara",
+        "tanya": "Pilihan otomatis khas Nusantara, mau coba?",
+        "harga": 20000,
+        "cariFoto": "Kue satu",
+        "kategoriApi": "Dessert",
+        "foto": "https://commons.wikimedia.org/wiki/Special:FilePath/Kue%20satu%202.JPG?width=800"
+      },
+      {
+        "nama": "Kue Adas",
+        "daerah": "Nusantara",
+        "tanya": "Pilihan otomatis khas Nusantara, mau coba?",
+        "harga": 20000,
+        "cariFoto": "Kue Adas",
+        "kategoriApi": "Dessert",
+        "foto": "https://commons.wikimedia.org/wiki/Special:FilePath/Kue%20Adas.jpeg?width=800"
+      },
+      {
+        "nama": "kue delapan jam",
+        "daerah": "Nusantara",
+        "tanya": "Pilihan otomatis khas Nusantara, mau coba?",
+        "harga": 20000,
+        "cariFoto": "kue delapan jam",
+        "kategoriApi": "Dessert",
+        "foto": "https://commons.wikimedia.org/wiki/Special:FilePath/Juadah%20basah%2020240411%20131944.jpg?width=800"
+      },
+      {
+        "nama": "es goyobod",
+        "daerah": "Nusantara",
+        "tanya": "Pilihan otomatis khas Nusantara, mau coba?",
+        "harga": 20000,
+        "cariFoto": "es goyobod",
+        "kategoriApi": "Dessert",
+        "foto": "https://commons.wikimedia.org/wiki/Special:FilePath/Goyobod%20Subang.jpg?width=800"
+      },
+      {
+        "nama": "es buah",
+        "daerah": "Nusantara",
+        "tanya": "Pilihan otomatis khas Nusantara, mau coba?",
+        "harga": 20000,
+        "cariFoto": "es buah",
+        "kategoriApi": "Dessert",
+        "foto": "https://commons.wikimedia.org/wiki/Special:FilePath/Es%20buah%20dengan%20buah%20naga.jpg?width=800"
+      },
+      {
+        "nama": "kue rangi",
+        "daerah": "Nusantara",
+        "tanya": "Pilihan otomatis khas Nusantara, mau coba?",
+        "harga": 20000,
+        "cariFoto": "kue rangi",
+        "kategoriApi": "Dessert",
+        "foto": "https://commons.wikimedia.org/wiki/Special:FilePath/Rangi%20170305-0093%20ipb.JPG?width=800"
+      },
+      {
+        "nama": "kue ape",
+        "daerah": "Nusantara",
+        "tanya": "Pilihan otomatis khas Nusantara, mau coba?",
+        "harga": 20000,
+        "cariFoto": "kue ape",
+        "kategoriApi": "Dessert",
+        "foto": "https://commons.wikimedia.org/wiki/Special:FilePath/A%20Beautiful%20%22Kue%20Ape%22.jpg?width=800"
+      },
+      {
+        "nama": "Es Pisang Ijo",
+        "daerah": "Nusantara",
+        "tanya": "Pilihan otomatis khas Nusantara, mau coba?",
+        "harga": 20000,
+        "cariFoto": "Es Pisang Ijo",
+        "kategoriApi": "Dessert",
+        "foto": "https://commons.wikimedia.org/wiki/Special:FilePath/Es%20pisang%20ijo.jpg?width=800"
+      }
+    ]
+  }
+}
