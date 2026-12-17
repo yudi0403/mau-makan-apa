@@ -354,3 +354,19 @@ button {
 .app-footer strong {
   color: #262338;
 }
+
+.result-card {
+  overflow: visible;
+}
+
+.photo-wrap {
+  overflow: hidden;
+  border-radius: 17px 17px 0 0;
+}
+
+.card-body {
+  display: block;
+  background: #fff9db;
+  border-radius: 0 0 17px 17px;
+  color: #262338;
+}
