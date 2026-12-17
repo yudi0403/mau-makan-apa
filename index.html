@@ -1,0 +1,86 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mau Makan Apa?</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="hero">
+      <span class="badge">Gratis Selamanya &amp; Anti-Bingung</span>
+      <h1>Mau Makan Apa?</h1>
+      <p>Pilih kelas, daerah/suku, rentang harga, dan jumlah orang.</p>
+    </header>
+
+    <section class="tabs" id="tabs">
+      <button class="tab active" data-kelas="sarapan">Sarapan</button>
+      <button class="tab" data-kelas="maksi">Maksi</button>
+      <button class="tab" data-kelas="maklam">Maklam</button>
+      <button class="tab" data-kelas="dessert">Dessert</button>
+    </section>
+
+    <section class="filters-stack">
+      <label class="field">
+        <span>Khas suku / daerah</span>
+        <select id="regionSelect">
+          <option value="semua">Semua daerah Indonesia</option>
+          <option value="Bugis-Makassar">Bugis-Makassar (Sulawesi Selatan)</option>
+          <option value="Minang">Minang (Sumatera Barat)</option>
+          <option value="Jawa">Jawa (Jateng, DIY, Jatim)</option>
+          <option value="Sunda">Sunda (Jawa Barat)</option>
+          <option value="Bali">Bali</option>
+          <option value="Manado">Manado / Minahasa (Sulut)</option>
+        </select>
+      </label>
+
+      <label class="field slider-field">
+        <span>Minimal harga/orang: <strong id="minBudgetValue">Rp0</strong></span>
+        <input id="minBudgetSlider" class="budget-slider" type="range" min="0" max="10000000" step="5000" value="0" />
+        <small class="range-marks"><span>Rp0</span><span>Rp5 jt</span><span>Rp10 jt</span></small>
+      </label>
+
+      <label class="field slider-field">
+        <span>Maksimal harga/orang: <strong id="maxBudgetValue">Rp10.000.000</strong></span>
+        <input id="maxBudgetSlider" class="budget-slider" type="range" min="0" max="10000000" step="5000" value="10000000" />
+        <small class="range-marks"><span>Rp0</span><span>Rp5 jt</span><span>Rp10 jt</span></small>
+      </label>
+
+      <label class="field">
+        <span>Jumlah orang</span>
+        <input id="peopleInput" type="number" min="1" max="100" value="2" />
+      </label>
+    </section>
+
+    <section class="result-card">
+      <div class="photo-wrap">
+        <img id="foodImg" alt="Foto rekomendasi makanan" hidden />
+        <div id="photoPlaceholder" class="placeholder">Siap berburu makan enak?</div>
+      </div>
+
+      <div class="card-body">
+        <p id="question" class="question">Ketuk tombol di bawah untuk mulai.</p>
+        <h2 id="foodName" class="food-name">Belum ada pilihan</h2>
+        <p id="priceInfo" class="price-info"></p>
+      </div>
+    </section>
+
+    <section class="actions">
+      <button id="spinBtn" class="btn-primary">Acak Pilihan</button>
+      <button id="randomApiBtn" class="btn-fun">Kejutan Foto Global</button>
+      <button id="waBtn" class="btn-ghost" disabled>Kirim ke WhatsApp</button>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+  <script src="auto-update.js"></script>
+  <script src="suggest.js"></script>
+  <script src="preflight.js"></script>
+  <script src="footer.js"></script>
+</body>
+</html>
+
+
+
+
