@@ -1,0 +1,32 @@
+name: Update Database Menu Mingguan
+
+on:
+  schedule:
+    - cron: "0 3 * * 0"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync-menu:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ambil repository
+        uses: actions/checkout@v4
+
+      - name: Siapkan Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Tarik menu Indonesia dari Wikidata
+        run: node update-menu.js
+
+      - name: Simpan menu-auto.json jika ada perubahan
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@https://github.com"
+          git add menu-auto.json
+          git diff --cached --quiet || git commit -m "Update otomatis menu-auto.json dari Wikidata"
+          git push
