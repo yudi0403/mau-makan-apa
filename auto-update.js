@@ -1,29 +1,35 @@
 ﻿const KUNCI_BLOKIR = "fotoDiblokir";
+const KUNCI_CACHE_AUTO = "menuAutoCacheV1";
+const INTERVAL_SINKRON_MS = 30 * 60 * 1000;
 
-function ambilDaftarBlokir() {
+function ambilJsonLokal(kunci, bawaan) {
   try {
-    const raw = localStorage.getItem(KUNCI_BLOKIR);
-    return raw ? JSON.parse(raw) : [];
+    const raw = localStorage.getItem(kunci);
+    return raw ? JSON.parse(raw) : bawaan;
   } catch (e) {
-    return [];
+    return bawaan;
+  }
+}
+
+function simpanJsonLokal(kunci, nilai) {
+  try {
+    localStorage.setItem(kunci, JSON.stringify(nilai));
+  } catch (e) {
+    // Abaikan jika penyimpanan browser penuh
   }
 }
 
 function simpanBlokirFoto(url) {
   if (!url) return;
-  const daftar = ambilDaftarBlokir();
+  const daftar = ambilJsonLokal(KUNCI_BLOKIR, []);
   if (!daftar.includes(url)) {
     daftar.push(url);
-    try {
-      localStorage.setItem(KUNCI_BLOKIR, JSON.stringify(daftar));
-    } catch (e) {
-      // Abaikan jika penyimpanan browser penuh
-    }
+    simpanJsonLokal(KUNCI_BLOKIR, daftar);
   }
 }
 
 function fotoDiblokir(url) {
-  return Boolean(url) && ambilDaftarBlokir().includes(url);
+  return Boolean(url) && ambilJsonLokal(KUNCI_BLOKIR, []).includes(url);
 }
 
 function rapikanUrlWikimedia(url) {
@@ -43,6 +49,64 @@ function urlGambarValid(url) {
   if (/(logo|flag|map|icon|diagram|seal|emblem|locator|stamp|poster|book|cover|page)/.test(bawah)) return false;
   return true;
 }
+
+function tebakDaerah(nama) {
+  const b = nama.toLowerCase();
+  if (/(makassar|bugis|coto|konro|pallubasa|barongko|songkolo|kapurung)/.test(b)) return "Bugis-Makassar";
+  if (/(padang|minang|rendang|dendeng|gulai)/.test(b)) return "Minang";
+  if (/(betawi|jakarta|kerak telor|selendang mayang)/.test(b)) return "Betawi";
+  if (/(sunda|bandung|cirebon|colenak|peuyeum|karedok)/.test(b)) return "Sunda";
+  if (/(jawa|jogja|yogya|solo|surabaya|semarang|gudeg|rawon)/.test(b)) return "Jawa";
+  if (/(bali|betutu|lawar|jinggo|laklak)/.test(b)) return "Bali";
+  if (/(manado|minahasa|tinutuan|woku|cakalang|klappertaart)/.test(b)) return "Manado";
+  if (/(batak|medan|arsik|saksang|naniura)/.test(b)) return "Batak";
+  if (/(palembang|pempek|tekwan|pindang|burgo)/.test(b)) return "Palembang";
+  if (/(banjar|bingka|haruan|habang)/.test(b)) return "Banjar";
+  if (/(papua|maluku|ambon|papeda|colo-colo|halua)/.test(b)) return "Papua-Maluku";
+  return "Nusantara (Auto)";
+}
+
+function tebakKelasDanHarga(nama) {
+  const b = nama.toLowerCase();
+  if (/(es |kue|pisang|kolak|dawet|klepon|martabak manis|pudding|cake|tart|bingka|barongko)/.test(b)) {
+    return { kelas: "dessert", harga: 20000, kategoriApi: "Dessert" };
+  }
+  if (/(bubur|lontong|ketupat|nasi kuning|nasi uduk|roti|tinutuan|songkolo|burgo)/.test(b)) {
+    return { kelas: "sarapan", harga: 20000, kategoriApi: "Breakfast" };
+  }
+  if (/(konro|iga|steak|kepiting|lobster|udang|seafood)/.test(b)) {
+    return { kelas: "maklam", harga: 75000, kategoriApi: "Seafood" };
+  }
+  if (/(sate|bakmi|mie|nasi goreng|martabak|pempek|kerak telor)/.test(b)) {
+    return { kelas: "maklam", harga: 30000, kategoriApi: "Chicken" };
+  }
+  if (/(coto|rawon|rendang|pallubasa|soto|sop|pindang|ayam|ikan)/.test(b)) {
+    return { kelas: "maksi", harga: 35000, kategoriApi: "Beef" };
+  }
+  return { kelas: "maksi", harga: 30000, kategoriApi: "Beef" };
+}
+
+function masukkanItemAuto(item) {
+  if (!menuData[item.kelas]) return false;
+  const sudahAda = menuData[item.kelas].some(
+    (m) => m.nama.toLowerCase() === item.nama.toLowerCase()
+  );
+  if (sudahAda) return false;
+  menuData[item.kelas].push({
+    nama: item.nama,
+    daerah: item.daerah,
+    tanya: `Temuan otomatis khas ${item.daerah}, mau coba?`,
+    harga: item.harga,
+    cariFoto: item.nama,
+    kategoriApi: item.kategoriApi,
+    foto: item.foto
+  });
+  return true;
+}
+
+ambilJsonLokal(KUNCI_CACHE_AUTO, []).forEach((item) => {
+  if (urlGambarValid(item.foto)) masukkanItemAuto(item);
+});
 
 const photoWrap = document.querySelector(".photo-wrap");
 let reportBtn = document.getElementById("reportPhotoBtn");
@@ -123,27 +187,8 @@ foodImg.addEventListener("error", () => {
   perbaruiTombolLapor();
 });
 
-function tebakKelasDanHarga(nama) {
-  const b = nama.toLowerCase();
-  if (/(es |kue|pisang|kolak|dawet|klepon|martabak manis|pudding|cake|tart)/.test(b)) {
-    return { kelas: "dessert", harga: 20000, kategoriApi: "Dessert" };
-  }
-  if (/(bubur|lontong|ketupat|nasi kuning|roti|tinutuan|songkolo)/.test(b)) {
-    return { kelas: "sarapan", harga: 20000, kategoriApi: "Breakfast" };
-  }
-  if (/(konro|iga|steak|kepiting|lobster|udang|seafood)/.test(b)) {
-    return { kelas: "maklam", harga: 75000, kategoriApi: "Seafood" };
-  }
-  if (/(sate|bakmi|mie|nasi goreng|martabak)/.test(b)) {
-    return { kelas: "maklam", harga: 30000, kategoriApi: "Chicken" };
-  }
-  if (/(coto|rawon|rendang|pallubasa|soto|sop|ayam|ikan)/.test(b)) {
-    return { kelas: "maksi", harga: 35000, kategoriApi: "Beef" };
-  }
-  return { kelas: "maksi", harga: 30000, kategoriApi: "Beef" };
-}
-
 async function tarikMenuWikidataOtomatis() {
+  const offset = Math.floor(Math.random() * 120);
   const sparql = `
     SELECT DISTINCT ?itemLabel ?gambar WHERE {
       ?item wdt:P495 wd:Q252;
@@ -152,8 +197,9 @@ async function tarikMenuWikidataOtomatis() {
       SERVICE wikibase:label { bd:serviceParam wikibase:language "id,en". }
     }
     LIMIT 40
+    OFFSET ${offset}
   `;
-  const endpoint = "https://wikidata.org";
+  const endpoint = "https://query.wikidata.org/sparql?format=json&query=";
   const url = endpoint + encodeURIComponent(sparql);
 
   try {
@@ -162,6 +208,7 @@ async function tarikMenuWikidataOtomatis() {
     });
     if (!res.ok) return;
     const data = await res.json();
+    const cache = ambilJsonLokal(KUNCI_CACHE_AUTO, []);
     let tambahan = 0;
 
     for (const row of data.results.bindings) {
@@ -171,29 +218,31 @@ async function tarikMenuWikidataOtomatis() {
       if (!nama || /^Q\d+$/.test(nama) || !urlGambarValid(foto)) continue;
 
       const info = tebakKelasDanHarga(nama);
-      const sudahAda = menuData[info.kelas].some(
-        (m) => m.nama.toLowerCase() === nama.toLowerCase()
-      );
-      if (sudahAda) continue;
-
-      menuData[info.kelas].push({
+      const itemBaru = {
+        kelas: info.kelas,
         nama,
-        daerah: "Nusantara (Auto)",
-        tanya: "Temuan otomatis dari internet, mau coba?",
+        daerah: tebakDaerah(nama),
         harga: info.harga,
-        cariFoto: nama,
         kategoriApi: info.kategoriApi,
         foto
-      });
-      tambahan += 1;
+      };
+
+      if (masukkanItemAuto(itemBaru)) {
+        tambahan += 1;
+        if (cache.length < 250 && !cache.some((c) => c.nama.toLowerCase() === nama.toLowerCase())) {
+          cache.push(itemBaru);
+        }
+      }
     }
 
+    simpanJsonLokal(KUNCI_CACHE_AUTO, cache);
     if (tambahan > 0 && questionEl && !pilihanTerakhir) {
-      questionEl.textContent = `${tambahan} menu berfoto jelas ditarik dari Wikidata!`;
+      questionEl.textContent = `${tambahan} menu Nusantara baru ditemukan otomatis di belakang layar!`;
     }
   } catch (e) {
-    // Tetap pakai menuData lokal jika koneksi bermasalah
+    // Tetap memakai menu lokal & cache jika koneksi sedang offline
   }
 }
 
 tarikMenuWikidataOtomatis();
+setInterval(tarikMenuWikidataOtomatis, INTERVAL_SINKRON_MS);
