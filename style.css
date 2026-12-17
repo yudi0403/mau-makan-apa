@@ -826,3 +826,33 @@ input {
   opacity: 0.92 !important;
   pointer-events: none !important;
 }
+
+.photo-wrap::before {
+  content: none !important;
+  display: none !important;
+}
+
+#foodBgImg {
+  position: absolute !important;
+  inset: -24px !important;
+  width: calc(100% + 48px) !important;
+  height: calc(100% + 48px) !important;
+  max-width: none !important;
+  max-height: none !important;
+  object-fit: cover !important;
+  object-position: center center !important;
+  filter: blur(22px) saturate(1.25) brightness(0.92) !important;
+  transform: scale(1.06) !important;
+  opacity: 0.92 !important;
+  z-index: 0 !important;
+  pointer-events: none !important;
+  border-radius: 0 !important;
+}
+
+#foodBgImg[hidden] {
+  display: none !important;
+}
+
+#foodImg:not([hidden]) {
+  z-index: 1 !important;
+}

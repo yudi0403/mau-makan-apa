@@ -279,3 +279,37 @@ foodImg.addEventListener("error", () => {
   obs.observe(foodImg, { attributes: true, attributeFilter: ["src", "hidden"] });
   sinkronBgFoto();
 })();
+
+(function () {
+  const wrap = document.querySelector(".photo-wrap");
+  if (!wrap || typeof foodImg === "undefined") return;
+
+  let bgImg = document.getElementById("foodBgImg");
+  if (!bgImg) {
+    bgImg = document.createElement("img");
+    bgImg.id = "foodBgImg";
+    bgImg.alt = "";
+    bgImg.setAttribute("aria-hidden", "true");
+    bgImg.hidden = true;
+    wrap.insertBefore(bgImg, wrap.firstChild);
+  }
+
+  function sinkronElemenBg() {
+    const url = foodImg.currentSrc || foodImg.getAttribute("src") || "";
+    if (!foodImg.hidden && url) {
+      if (bgImg.getAttribute("src") !== url) {
+        bgImg.src = url;
+      }
+      bgImg.hidden = false;
+    } else {
+      bgImg.hidden = true;
+      bgImg.removeAttribute("src");
+    }
+  }
+
+  foodImg.addEventListener("load", sinkronElemenBg);
+  foodImg.addEventListener("error", sinkronElemenBg);
+  const obsBg = new MutationObserver(sinkronElemenBg);
+  obsBg.observe(foodImg, { attributes: true, attributeFilter: ["src", "hidden"] });
+  sinkronElemenBg();
+})();
