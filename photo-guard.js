@@ -1,64 +1,59 @@
 ﻿(function () {
-  const wikiHost = "id" + "." + "wikipedia" + ".org";
-  const wikiApiBase = "https" + "://" + wikiHost + "/w/api.php";
+  const wikiHost = "id.wikipedia.org";
+  const wikiEndpoint = "https://" + wikiHost + "/w/api.php";
 
-  const KATA_UMUM_TERLARANG = new Set([
-    "rice", "curry", "soup", "stew", "fish", "chicken", "beef",
-    "cake", "toast", "banana", "pudding", "ice cream", "tart",
-    "dessert", "seafood", "noodles", "ribs", "porridge", "breakfast",
-    "omelette", "pancake", "satay", "steak", "salad"
-  ]);
+  const MAP_JUDUL_ID = {
+    "songkolo bagadang": "Songkolo",
+    "lontong sayur padang": "Lontong sayur",
+    "lontong medan tauco": "Lontong sayur",
+    "nasi jinggo sambal": "Nasi jinggo",
+    "nasi uduk semur jengkol": "Nasi uduk",
+    "barongko pisang kukus": "Barongko",
+    "coto makassar": "Coto Makassar",
+    "pallubasa": "Pallubasa",
+    "sop saudara": "Sop saudara",
+    "konro bakar": "Konro",
+    "sop konro": "Konro",
+    "mie titi makassar": "Mi kering",
+    "es pisang ijo": "Pisang ijo",
+    "pisang epe gula merah": "Pisang epe",
+    "es pallubutung": "Pallubutung",
+    "jalangkote": "Jalangkote",
+    "tinutuan": "Tinutuan",
+    "gudeg telur krecek": "Gudeg",
+    "rawon daging surabaya": "Rawon",
+    "nasi padang rendang": "Rendang",
+    "sate padang kuah kental": "Sate Padang"
+  };
 
-  const POLA_BUKAN_MAKANAN = /(pemain|sepak bola|pesepak|atlet|penyanyi|musisi|band |gitaris|aktor|aktris|politikus|tokoh|lahir |meninggal|klub|stadion|desa |kecamatan|kabupaten|kota |sungai|gunung|film |album |lagu |sinetron|perusahaan)/i;
-  const POLA_MAKANAN = /(makanan|hidangan|kuliner|kue|jajanan|minuman|sup|soto|bubur|nasi|lontong|ketupat|ikan|daging|ayam|pisang|ketan|sagu|mie|mi |sambal|masakan|penganan|gorengan)/i;
+  const BLOKIR_TEKS = /(pemain|sepak bola|pesepak|atlet|penyanyi|musisi|band|gitaris|aktor|aktris|politikus|tokoh|lahir|meninggal|diskografi|album|lagu|film|sinetron|klub|stadion|kecamatan|kabupaten|tokyo banana)/i;
+  const WAJIB_MAKANAN = /(makanan|hidangan|kuliner|masakan|kue|jajanan|penganan|lontong|nasi|bubur|soto|sop|sup|pisang|ketan|sagu|ikan|daging|ayam|mi |mie|sambal|sayur|kuah|santan)/i;
 
-  function pastiArtikelMakanan(page) {
-    const teks = ((page && page.extract) || "") + " " + ((page && page.description) || "");
-    if (!teks.trim()) return false;
-    if (POLA_BUKAN_MAKANAN.test(teks)) return false;
-    return POLA_MAKANAN.test(teks);
+  function cocokHalamanMakanan(page) {
+    if (!page || page.missing !== undefined) return false;
+    const judul = (page.title || "").toLowerCase();
+    const isi = ((page.extract || "") + " " + (page.description || "")).toLowerCase();
+    if (BLOKIR_TEKS.test(judul) || BLOKIR_TEKS.test(isi)) return false;
+    return WAJIB_MAKANAN.test(isi);
   }
 
-  async function ambilFotoJudul(judul) {
+  async function ambilByJudul(judul) {
     if (!judul) return "";
-    const params =
+    const url =
+      wikiEndpoint +
       "?action=query&titles=" + encodeURIComponent(judul) +
-      "&redirects=1&prop=pageimages|extracts|description&exintro=1&explaintext=1&exchars=320" +
+      "&redirects=1&prop=pageimages|extracts|description&exintro=1&explaintext=1&exchars=400" +
       "&piprop=thumbnail&pithumbsize=900&format=json&origin=*";
     try {
-      const res = await fetch(wikiApiBase + params);
+      const res = await fetch(url);
       if (!res.ok) return "";
       const data = await res.json();
       const pages = data.query && data.query.pages ? Object.values(data.query.pages) : [];
       for (const p of pages) {
-        if (p.missing !== undefined) continue;
-        if (!pastiArtikelMakanan(p)) continue;
+        if (!cocokHalamanMakanan(p)) continue;
         const src = p.thumbnail && p.thumbnail.source;
         if (!src) continue;
-        if (typeof urlGambarValid === "function" && !urlGambarValid(src)) continue;
-        return src;
-      }
-    } catch (e) {
-      return "";
-    }
-    return "";
-  }
-
-  async function cariMakananId(kataKunci) {
-    if (!kataKunci) return "";
-    const params =
-      "?action=query&generator=search&gsrsearch=" + encodeURIComponent("intitle:" + kataKunci + " makanan") +
-      "&gsrlimit=5&prop=pageimages|extracts|description&exintro=1&explaintext=1&exchars=320" +
-      "&piprop=thumbnail&pithumbsize=900&format=json&origin=*";
-    try {
-      const res = await fetch(wikiApiBase + params);
-      if (!res.ok) return "";
-      const data = await res.json();
-      const pages = data.query && data.query.pages ? Object.values(data.query.pages) : [];
-      for (const p of pages) {
-        if (!pastiArtikelMakanan(p)) continue;
-        const src = p.thumbnail && p.thumbnail.source;
-        if (!src) continue;
+        if (BLOKIR_TEKS.test(decodeURIComponent(src))) continue;
         if (typeof urlGambarValid === "function" && !urlGambarValid(src)) continue;
         return src;
       }
@@ -69,29 +64,23 @@
   }
 
   window.cariGambarInternet = async function (item) {
-    const namaAsli = ((item && item.nama) || "").split("+")[0].replace(/\(.*?\)/g, "").trim();
-    const kataDua = namaAsli.split(/\s+/).slice(0, 2).join(" ");
-    const cariRaw = ((item && item.cariFoto) || "").trim();
-    const cariBersih = KATA_UMUM_TERLARANG.has(cariRaw.toLowerCase()) ? "" : cariRaw;
+    const namaPenuh = ((item && item.nama) || "").split("+")[0].replace(/\(.*?\)/g, "").trim();
+    const kunci = namaPenuh.toLowerCase();
+    const kata2 = namaPenuh.split(/\s+/).slice(0, 2).join(" ");
+    const kata1 = namaPenuh.split(/\s+/)[0];
 
-    const kandidatJudul = [
+    const daftarCoba = [
+      MAP_JUDUL_ID[kunci],
       item && item.wiki,
-      namaAsli,
-      kataDua,
-      cariBersih
-    ].filter((v, i, arr) => v && !KATA_UMUM_TERLARANG.has(v.toLowerCase()) && arr.indexOf(v) === i);
+      namaPenuh,
+      kata2,
+      kata1.length >= 5 ? kata1 : ""
+    ].filter((v, i, a) => v && a.indexOf(v) === i);
 
-    for (const judul of kandidatJudul) {
-      const foto = await ambilFotoJudul(judul);
+    for (const j of daftarCoba) {
+      const foto = await ambilByJudul(j);
       if (foto) return foto;
     }
-
-    for (const kata of [kataDua, namaAsli]) {
-      if (!kata) continue;
-      const fotoCari = await cariMakananId(kata);
-      if (fotoCari) return fotoCari;
-    }
-
     return "";
   };
 })();
