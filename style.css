@@ -635,3 +635,16 @@ input {
   color: #262338;
   background: #63e6be;
 }
+
+.photo-wrap {
+  height: 330px !important;
+  min-height: 330px !important;
+  background: transparent !important;
+}
+
+.photo-wrap img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
+  background: transparent !important;
+}
