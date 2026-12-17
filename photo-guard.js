@@ -1,16 +1,22 @@
 ﻿(function () {
-  const wikiHost = "id.wikipedia.org";
-  const wikiEndpoint = "https://" + wikiHost + "/w/api.php";
+  const hostWiki = ["id", "wikipedia", "org"].join(".");
+  const endpointWiki = "https" + "://" + hostWiki + "/w/api.php";
 
-  const MAP_JUDUL_ID = {
+  const JUDUL_PASTI = {
+    "songkolo bagadang + ikan asin": "Songkolo",
     "songkolo bagadang": "Songkolo",
     "lontong sayur padang": "Lontong sayur",
     "lontong medan tauco": "Lontong sayur",
     "nasi jinggo sambal": "Nasi jinggo",
     "nasi uduk semur jengkol": "Nasi uduk",
+    "gudeg telur krecek": "Gudeg",
     "barongko pisang kukus": "Barongko",
+    "kupat tahu bumbu kacang": "Kupat tahu",
+    "tinutuan (bubur manado)": "Tinutuan",
     "coto makassar": "Coto Makassar",
+    "coto makassar + burasa": "Coto Makassar",
     "pallubasa": "Pallubasa",
+    "pallubasa spesial": "Pallubasa",
     "sop saudara": "Sop saudara",
     "konro bakar": "Konro",
     "sop konro": "Konro",
@@ -19,42 +25,49 @@
     "pisang epe gula merah": "Pisang epe",
     "es pallubutung": "Pallubutung",
     "jalangkote": "Jalangkote",
-    "tinutuan": "Tinutuan",
-    "gudeg telur krecek": "Gudeg",
-    "rawon daging surabaya": "Rawon",
     "nasi padang rendang": "Rendang",
+    "rawon daging surabaya": "Rawon",
     "sate padang kuah kental": "Sate Padang"
   };
 
-  const BLOKIR_TEKS = /(pemain|sepak bola|pesepak|atlet|penyanyi|musisi|band|gitaris|aktor|aktris|politikus|tokoh|lahir|meninggal|diskografi|album|lagu|film|sinetron|klub|stadion|kecamatan|kabupaten|tokyo banana)/i;
-  const WAJIB_MAKANAN = /(makanan|hidangan|kuliner|masakan|kue|jajanan|penganan|lontong|nasi|bubur|soto|sop|sup|pisang|ketan|sagu|ikan|daging|ayam|mi |mie|sambal|sayur|kuah|santan)/i;
-
-  function cocokHalamanMakanan(page) {
-    if (!page || page.missing !== undefined) return false;
-    const judul = (page.title || "").toLowerCase();
-    const isi = ((page.extract || "") + " " + (page.description || "")).toLowerCase();
-    if (BLOKIR_TEKS.test(judul) || BLOKIR_TEKS.test(isi)) return false;
-    return WAJIB_MAKANAN.test(isi);
+  if (typeof menuData === "object" && menuData) {
+    for (const kelas of Object.keys(menuData)) {
+      if (!Array.isArray(menuData[kelas])) continue;
+      for (const item of menuData[kelas]) {
+        const namaBersih = (item.nama || "").split("+")[0].replace(/\(.*?\)/g, "").trim();
+        const kunciPenuh = (item.nama || "").trim().toLowerCase();
+        const kunciPendek = namaBersih.toLowerCase();
+        const judulBaru = JUDUL_PASTI[kunciPenuh] || JUDUL_PASTI[kunciPendek] || item.wiki || namaBersih;
+        item.wiki = judulBaru;
+        item.cariFoto = judulBaru;
+        if (item.foto && /(damien|tim_curry|tokyo_banana|rocket)/i.test(item.foto)) {
+          item.foto = "";
+        }
+      }
+    }
   }
 
-  async function ambilByJudul(judul) {
+  const BLOKIR = /(pemain|sepak bola|atlet|penyanyi|musisi|band|gitaris|aktor|aktris|politikus|lahir|meninggal|diskografi|album|lagu|film|sinetron|klub|stadion|logo|tokyo banana|damien rice|tim curry)/i;
+  const WAJIB_MAKAN = /(makanan|hidangan|kuliner|masakan|kue|jajanan|penganan|lontong|nasi|bubur|soto|sop|sup|pisang|ketan|sagu|ikan|daging|ayam|mi |mie|sambal|sayur|kuah|santan|gudeg)/i;
+
+  async function ambilWikiId(judul) {
     if (!judul) return "";
-    const url =
-      wikiEndpoint +
+    const qs =
       "?action=query&titles=" + encodeURIComponent(judul) +
-      "&redirects=1&prop=pageimages|extracts|description&exintro=1&explaintext=1&exchars=400" +
+      "&redirects=1&prop=pageimages|extracts|description&exintro=1&explaintext=1&exchars=450" +
       "&piprop=thumbnail&pithumbsize=900&format=json&origin=*";
     try {
-      const res = await fetch(url);
+      const res = await fetch(endpointWiki + qs);
       if (!res.ok) return "";
       const data = await res.json();
       const pages = data.query && data.query.pages ? Object.values(data.query.pages) : [];
       for (const p of pages) {
-        if (!cocokHalamanMakanan(p)) continue;
+        if (!p || p.missing !== undefined) continue;
+        const gabung = ((p.title || "") + " " + (p.extract || "") + " " + (p.description || "")).toLowerCase();
+        if (BLOKIR.test(gabung)) continue;
+        if (!WAJIB_MAKAN.test(gabung)) continue;
         const src = p.thumbnail && p.thumbnail.source;
-        if (!src) continue;
-        if (BLOKIR_TEKS.test(decodeURIComponent(src))) continue;
-        if (typeof urlGambarValid === "function" && !urlGambarValid(src)) continue;
+        if (!src || BLOKIR.test(decodeURIComponent(src))) continue;
         return src;
       }
     } catch (e) {
@@ -63,24 +76,27 @@
     return "";
   }
 
-  window.cariGambarInternet = async function (item) {
-    const namaPenuh = ((item && item.nama) || "").split("+")[0].replace(/\(.*?\)/g, "").trim();
-    const kunci = namaPenuh.toLowerCase();
-    const kata2 = namaPenuh.split(/\s+/).slice(0, 2).join(" ");
-    const kata1 = namaPenuh.split(/\s+/)[0];
-
-    const daftarCoba = [
-      MAP_JUDUL_ID[kunci],
+  const fungsiBaru = async function (item) {
+    const namaPendek = ((item && item.nama) || "").split("+")[0].replace(/\(.*?\)/g, "").trim();
+    const kunciPenuh = ((item && item.nama) || "").trim().toLowerCase();
+    const kataDua = namaPendek.split(/\s+/).slice(0, 2).join(" ");
+    const daftar = [
+      JUDUL_PASTI[kunciPenuh],
+      JUDUL_PASTI[namaPendek.toLowerCase()],
       item && item.wiki,
-      namaPenuh,
-      kata2,
-      kata1.length >= 5 ? kata1 : ""
+      namaPendek,
+      kataDua
     ].filter((v, i, a) => v && a.indexOf(v) === i);
 
-    for (const j of daftarCoba) {
-      const foto = await ambilByJudul(j);
-      if (foto) return foto;
+    for (const j of daftar) {
+      const url = await ambilWikiId(j);
+      if (url) return url;
     }
     return "";
   };
+
+  window.cariGambarInternet = fungsiBaru;
+  if (typeof cariGambarInternet === "function") {
+    cariGambarInternet = fungsiBaru;
+  }
 })();
